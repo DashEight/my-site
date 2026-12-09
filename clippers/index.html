@@ -342,7 +342,7 @@
 // Data: the page first shows the copy built into it, then looks for season_data.json and videos.csv
 // in its own folder and uses those instead. Replace those two files on the server to update the page.
 const EMBED = null;
-let M, LOGOS, TEAM, OPP, ROSTER, GAMES, PM, OTM, CATS, DATA_SRC = "built-in";
+let M, LOGOS, TEAM, OPP, ROSTER, GAMES, PM, OTM, CATS, THUMBS = {}, DATA_SRC = "built-in";
 const STATE = { scope: "ALL", cat: "ALL", site: "ALL", sub: "SKATING" };
 const SORTS = { sk: { l: "G", dir: -1 }, gk: { l: "SV%", dir: -1 } };
 
@@ -442,7 +442,7 @@ const GLOSSARY = ["GP", "SF%", "3RD SF%", "Sh%", "SV%", "PDO", "PP%", "Net PP%",
 
 // ---------- data setup
 function setData(d) {
-  M = d.master; LOGOS = d.logos || {};
+  M = d.master; LOGOS = d.logos || {}; THUMBS = d.thumbs || THUMBS || {};
   TEAM = M.team; OPP = M.opponents; ROSTER = M.roster; GAMES = M.games;
   PM = TEAM.period_minutes; OTM = TEAM.ot_minutes;
   const pref = ["Div 1", "Playoffs", "Placement", "Exhibition"], seen = [];
@@ -468,23 +468,28 @@ function normTime(t) {
   let h = +m[1]; if (m[3]) { const p = m[3].toLowerCase(); if (p === "pm" && h < 12) h += 12; if (p === "am" && h === 12) h = 0; }
   return String(h).padStart(2, "0") + ":" + m[2];
 }
-function videoOf(url, embedFlag) {
+function videoOf(url, embedFlag, label) {
   url = String(url || "").trim(); if (!/^https?:\/\//i.test(url)) return null;
+  label = String(label || "").trim();
   const yt = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
-  if (yt) return { url, kind: "youtube", id: yt[1], embed: true };
-  if (/facebook\.com|fb\.watch|fb\.com/i.test(url)) return { url, kind: "facebook", embed: /^(y|yes|true|1|public)$/i.test(String(embedFlag || "").trim()) };
-  return { url, kind: "link", embed: false };
+  if (yt) return { url, kind: "youtube", id: yt[1], embed: true, label, thumb: `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg` };
+  if (/facebook\.com|fb\.watch|fb\.com/i.test(url)) {
+    const fb = url.match(/\/videos\/(?:[^/?]+\/)?(\d+)/), id = fb ? fb[1] : null;
+    return { url, kind: "facebook", id, embed: /^(y|yes|true|1|public)$/i.test(String(embedFlag || "").trim()), label, thumb: id ? THUMBS[id] || null : null };
+  }
+  return { url, kind: "link", embed: false, label, thumb: null };
 }
 function applyVideos(rows) {
-  GAMES.forEach(g => { g.video = null; });
+  GAMES.forEach(g => { g.videos = []; g.video = null; });
   (rows || []).forEach(r => {
-    const date = String(r.date || "").trim(), v = videoOf(r.video_url, r.embed);
+    const date = String(r.date || "").trim(), v = videoOf(r.video_url, r.embed, r.label);
     if (date.toLowerCase() === "hub") { if (v) TEAM.team_facebook_url = v.url; return; }
     if (!v) return;
     const t = normTime(r.time), same = GAMES.filter(g => g.date === date);
     const g = same.find(x => t && x.time === t) || (same.length === 1 ? same[0] : same.find(x => String(r.opponent || "").toLowerCase().includes(oppShort(x.opp).toLowerCase())));
-    if (g) g.video = v;
+    if (g) g.videos.push(v);
   });
+  GAMES.forEach(g => { g.video = g.videos[0] || null; });
 }
 function parseCsv(text) {
   const rows = []; let row = [], cur = "", q = false;
@@ -507,7 +512,7 @@ async function loadLive() {
   const bust = "?t=" + Date.now();
   try {
     const r = await fetch("season_data.json" + bust, { cache: "no-store" });
-    if (r.ok) { const d = await r.json(); if (d && d.master && Array.isArray(d.master.games)) { setData({ master: d.master, logos: d.logos || LOGOS }); DATA_SRC = "season_data.json"; } }
+    if (r.ok) { const d = await r.json(); if (d && d.master && Array.isArray(d.master.games)) { const keep = EMBED && EMBED.videos; setData({ master: d.master, logos: d.logos || LOGOS, thumbs: d.thumbs, videos: keep }); DATA_SRC = "season_data.json"; } }
   } catch (e) { /* keep the built-in copy */ }
   try {
     const r = await fetch("videos.csv" + bust, { cache: "no-store" });
@@ -925,15 +930,16 @@ function embedHtml(v) {
   if (v.kind === "facebook") return `<div class="film-iframe-wrap"><iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(v.url)}&show_text=false&t=0" allowfullscreen loading="lazy" title="Game video"></iframe></div>`;
   return "";
 }
-const watchLabel = v => v.kind === "facebook" ? "Watch on Facebook" : v.kind === "youtube" ? "Watch on YouTube" : "Watch video";
 function thumb(g) {
-  const v = g.video, s = g.score;
-  const shot = v && v.kind === "youtube" ? `<img class="shot" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" onerror="this.remove()">` : "";
-  return `<div class="thumb ${v ? "" : "none"} ${shot ? "has-shot" : ""}">${logo("NAN", 46)}<span class="vs">${s.gf}-${s.ga}</span>${logo(g.opp, 46)}${shot}${v ? '<span class="play"></span>' : ""}<span class="tag">${v ? (v.kind === "facebook" ? "Facebook" : v.kind === "youtube" ? "YouTube" : "Video") : "No video yet"}</span></div>`;
+  const vs = g.videos || [], s = g.score, tv = vs.find(x => x.thumb);
+  const shot = tv ? `<img class="shot" loading="lazy" src="${esc(tv.thumb)}" alt="" onerror="this.parentNode.classList.remove('has-shot');this.remove()">` : "";
+  const tag = !vs.length ? "No video yet" : vs.length > 1 ? `${vs.length} videos` : vs[0].kind === "youtube" ? "YouTube" : vs[0].kind === "facebook" ? "Facebook" : "Video";
+  return `<div class="thumb ${vs.length ? "" : "none"} ${shot ? "has-shot" : ""}">${logo("NAN", 46)}<span class="vs">${s.gf}-${s.ga}</span>${logo(g.opp, 46)}${shot}${vs.length ? '<span class="play"></span>' : ""}<span class="tag">${tag}</span></div>`;
 }
 function renderFilm(d) {
   const list = [...d.played].reverse(), linked = list.filter(g => g.video).length, hub = TEAM.team_facebook_url;
-  $("film-body").innerHTML = `<div class="help"><b>${linked} of ${list.length} games have a video.</b> To add one, open <code>videos.csv</code> (in the same folder as this page), paste the link in the <code>video_url</code> column on that game's row, save, and upload the file again. YouTube links play right here. Facebook links open in Facebook; put <code>yes</code> in the <code>embed</code> column only if the video is public, and it will play here too.${hub ? ` <a class="btn fb" style="margin-left:6px;" href="${esc(hub)}" target="_blank" rel="noopener">Team video page</a>` : ""}</div>
+  const clips = list.reduce((n, g) => n + (g.videos || []).length, 0);
+  $("film-body").innerHTML = `<div class="help" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;"><div><b>${linked} of ${list.length} games have video</b> (${clips} videos). Tap a game to watch it beside the box score. A few streams can only be opened in Facebook.</div>${hub ? `<a class="btn fb" href="${esc(hub)}" target="_blank" rel="noopener">Team video page</a>` : ""}</div>
     <div class="film-grid">${list.map(g => `<div class="film-card" data-film="${g.id}">${thumb(g)}<div class="film-body"><div style="min-width:0;"><b>${g.designation === "Home" ? "vs" : "at"} ${esc(oppShort(g.opp))}</b><div class="opp-sub">${fmtDate(g.date, true)} &bull; ${esc(g.category)}</div></div>${resBadge(g)}</div></div>`).join("") || empty("No games in this filter.")}</div>`;
 }
 
@@ -989,8 +995,14 @@ function openGame(id) {
   let h = `<div class="gc-hero"><div>${logo("NAN", 48)}<div class="gc-team" style="color:var(--brand);">Nanaimo</div><div class="gc-score">${s ? s.gf : "-"}</div></div>
     <div class="gc-mid">${mid}<div style="margin-top:6px;">${esc(catLabel(g))}</div><div>${g.site === "Neutral" ? "Neutral site" : g.site}${g.game_no ? " &bull; " + esc(g.game_no) : ""}</div></div>
     <div>${logo(g.opp, 48)}<div class="gc-team">${esc(oppShort(g.opp))}</div><div class="gc-score">${s ? s.ga : "-"}</div></div></div>`;
-  h += `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;"><div style="font-size:13px;min-width:0;"><b>${esc(g.venue.name)}</b><div class="muted" style="font-size:12px;">${esc(g.venue.address || g.venue.city)}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><a class="btn ghost" href="${esc(mapsUrl(g))}" target="_blank" rel="noopener">Map</a>${v ? `<a class="btn ${v.kind === "facebook" ? "fb" : ""}" href="${esc(v.url)}" target="_blank" rel="noopener">&#9654; ${watchLabel(v)}</a>` : ""}</div></div>`;
-  if (v && v.embed) h += `<div style="margin-bottom:16px;">${embedHtml(v)}</div>`;
+  h += `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;"><div style="font-size:13px;min-width:0;"><b>${esc(g.venue.name)}</b><div class="muted" style="font-size:12px;">${esc(g.venue.address || g.venue.city)}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><a class="btn ghost" href="${esc(mapsUrl(g))}" target="_blank" rel="noopener">Map</a></div></div>`;
+  const vs = g.videos || [];
+  if (vs.length) {
+    const first = vs.findIndex(x => x.embed);
+    h += `<div class="sec-title">Game video</div>${first >= 0 ? `<div id="gc-player" style="margin-bottom:10px;">${embedHtml(vs[first])}</div>` : ""}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">${vs.map((x, i) => x.embed
+      ? `<button class="btn ${i === first ? "" : "ghost"}" data-vsel="${g.id}:${i}">&#9654; ${esc(x.label || "Video " + (i + 1))}</button>`
+      : `<a class="btn ghost" href="${esc(x.url)}" target="_blank" rel="noopener">&#8599; ${esc(x.label || "Video " + (i + 1))}, opens in ${x.kind === "facebook" ? "Facebook" : "a new tab"}</a>`).join("")}</div>`;
+  }
   const ins = insights(g);
   if (ins.length) h += `<div class="sec-title">Coach insights</div><ul class="insights">${ins.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
   if (g.status !== "Final") { const rt = restText(g); h += `<ul class="insights"><li>${esc(oppName(g.opp))}. ${esc(g.schedule)}.${rt ? " Rest: " + esc(rt) + "." : ""}</li></ul>`; }
@@ -1073,8 +1085,10 @@ function wire() {
     if (!M) return;
     const th = e.target.closest("table[data-tkey] thead th"); if (th) { headerClick(th); return; }
     if (e.target.closest("a")) return;
+    const vb = e.target.closest("[data-vsel]");
+    if (vb) { const [gid, i] = vb.dataset.vsel.split(":"), g = GAMES.find(x => x.id === gid); $("gc-player").innerHTML = embedHtml(g.videos[+i]); document.querySelectorAll("[data-vsel]").forEach(x => x.classList.toggle("ghost", x !== vb)); return; }
     const fc = e.target.closest("[data-film]");
-    if (fc) { const g = GAMES.find(x => x.id === fc.dataset.film); if (g && g.video && !g.video.embed) window.open(g.video.url, "_blank", "noopener"); else openGame(fc.dataset.film); return; }
+    if (fc) { const g = GAMES.find(x => x.id === fc.dataset.film), vs = (g && g.videos) || []; if (vs.length === 1 && !vs[0].embed) window.open(vs[0].url, "_blank", "noopener"); else openGame(fc.dataset.film); return; }
     const gm = e.target.closest("[data-game]"); if (gm) { openGame(gm.dataset.game); return; }
     const pl = e.target.closest("[data-player]"); if (pl) { openPlayer(+pl.dataset.player); return; }
     if (e.target.id === "modal" || e.target.id === "modal-close") closeModal();
