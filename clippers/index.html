@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Nanaimo Clippers U11A Coach Dashboard 2026-27</title>
+<style>
+  :root {
+    --bg: #f3f6f4; --surface: #ffffff; --surface-alt: #f7faf8; --sort-tint: #eaf6ee;
+    --ink: #0b0f0d; --ink-2: #2c3a32; --muted: #5d6e64; --border: #dde5e0; --border-strong: #c2cfc7;
+    --black: #0b0f0d; --brand: #025922; --brand-bright: #107f36; --brand-soft: #eaf6ee;
+    --nan: #107f36; --opp: #1d4ed8; --neutral: #94a3b8; --track: #e6ebe8;
+    --red: #be123c; --red-soft: #fff1f2; --blue: #1d4ed8; --blue-soft: #eff6ff; --amber: #b45309; --amber-soft: #fffbeb;
+    --fb: #1877f2;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 1.45; }
+  button, select { font-family: inherit; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .c { text-align: center !important; } .r { text-align: right !important; } .l { text-align: left !important; }
+  .muted { color: var(--muted); }
+  .pos { color: var(--brand); font-weight: 700; } .neg { color: var(--red); font-weight: 700; }
+  .nowrap { white-space: nowrap; }
+
+  header.top { background: linear-gradient(90deg, #0b0f0d 0%, #0d1f15 60%, #025922 100%); color: #fff; border-bottom: 4px solid var(--brand-bright); }
+  .top-inner { max-width: 1280px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand-lockup { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-logo-link { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: #fff; border: 2px solid var(--brand-bright); border-radius: 8px; padding: 3px; flex-shrink: 0; }
+  .brand-logo-link img, .brand-logo-link svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .brand-city { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #a7f3d0; font-weight: 700; }
+  .brand-name { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-links { display: flex; gap: 8px; flex-shrink: 0; }
+  .top-link { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #e2e8f0; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; text-decoration: none; }
+  .top-link:hover { border-color: #34d399; color: #fff; }
+
+  nav.team-nav { position: sticky; top: 0; z-index: 50; background: var(--surface); border-bottom: 1px solid var(--border-strong); box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
+  .team-nav-inner { max-width: 1280px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .nav-tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab { border: none; background: transparent; padding: 14px 15px; font-size: 14px; font-weight: 600; color: var(--ink-2); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; }
+  .nav-tab.active { color: var(--brand); font-weight: 700; border-bottom-color: var(--brand-bright); }
+  .nav-record-pill { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--brand); background: var(--brand-soft); border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+
+  main.shell { max-width: 1280px; margin: 16px auto 48px auto; padding: 0 16px; }
+  .pane { display: none; } .pane.active { display: block; }
+  .filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .pill-selects { display: flex; gap: 8px; flex-wrap: wrap; }
+  select.pill-select { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 20px; padding: 8px 14px; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; max-width: 100%; }
+  select.pill-select:focus { outline: 2px solid var(--brand-bright); }
+  #filter-meta { font-size: 12px; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 16px; }
+  .card-hdr { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .card-title { font-size: 15px; font-weight: 700; }
+  .card-meta { font-size: 12px; color: var(--muted); }
+  .card-body { padding: 16px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .grid-2 > .card { margin-bottom: 0; min-width: 0; }
+  .grid-2 > div { min-width: 0; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; min-width: 0; }
+  .kpi-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .kpi-val { font-family: var(--font-mono); font-size: 24px; font-weight: 700; margin: 4px 0 2px 0; }
+  .kpi-sub { font-size: 12px; color: var(--ink-2); }
+  .mini-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+  .mini { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .mini .kpi-val { font-size: 20px; }
+  [data-tip] { cursor: help; }
+  .tipmark { border-bottom: 1px dotted var(--muted); }
+
+  .sub-tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface); border-radius: var(--radius); overflow: hidden; margin-bottom: 16px; border: 1px solid var(--border); }
+  .sub-tab { border: none; background: transparent; padding: 12px 6px; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; }
+  .sub-tab.active { color: var(--ink); border-bottom-color: var(--brand-bright); background: var(--surface-alt); }
+
+  .leaders-strip { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .leader-cell { padding: 14px 16px; border-right: 1px solid var(--border); cursor: pointer; min-width: 0; }
+  .leader-cell:last-child { border-right: none; }
+  .leader-cell:hover { background: var(--surface-alt); }
+  .leader-cat { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+  .leader-body { display: flex; align-items: center; gap: 12px; }
+  .jersey-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--brand); color: #fff; font-family: var(--font-mono); font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 2px solid #a7f3d0; }
+  .jersey-avatar.goalie { background: var(--black); border-color: var(--brand-bright); }
+  .jersey-avatar.sm { width: 30px; height: 30px; font-size: 11px; }
+  .leader-name { font-size: 13px; font-weight: 600; }
+  .leader-pos { font-size: 11px; color: var(--muted); margin-left: 4px; }
+  .leader-num { font-family: var(--font-mono); font-size: 26px; font-weight: 800; line-height: 1.1; margin-top: 2px; }
+
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.dt { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; background: var(--surface); }
+  table.dt th { background: var(--surface-alt); border-bottom: 1px solid var(--border-strong); padding: 9px 10px; text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; color: var(--ink-2); white-space: nowrap; }
+  table.dt td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  table.dt tbody tr:last-child td { border-bottom: none; }
+  table.dt.num td, table.dt.num th { text-align: right; white-space: nowrap; }
+  table.dt.num td { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  table.dt th.sort { cursor: pointer; text-decoration: underline; text-decoration-color: #cbd5e1; text-underline-offset: 3px; }
+  table.dt th.sort:hover { color: var(--brand); text-decoration-color: var(--brand); }
+  table.dt th.sorted-col { color: var(--brand); background: var(--sort-tint); }
+  table.dt td.sorted-col { background: var(--sort-tint); }
+  table.dt .col-name { position: sticky; left: 0; z-index: 2; text-align: left !important; background: var(--surface); border-right: 1px solid var(--border); min-width: 150px; font-family: var(--font-sans) !important; font-weight: 600; white-space: nowrap; }
+  table.dt th.col-name { z-index: 3; background: var(--surface-alt); }
+  table.dt tbody tr.click-row { cursor: pointer; }
+  table.dt tbody tr.click-row:hover td { background: #f4f8f5; }
+  table.dt tfoot td { background: var(--surface-alt); border-top: 2px solid var(--border-strong); border-bottom: none; font-weight: 700; }
+  table.dt tr.grp td { background: var(--surface-alt); font-family: var(--font-sans); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); text-align: left; padding: 6px 10px; }
+  .arr { font-size: 10px; }
+  table.kv { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.kv th { padding: 9px 14px; border-bottom: 1px solid var(--border-strong); font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  table.kv td { padding: 9px 14px; border-bottom: 1px solid var(--border); }
+  table.kv tr:last-child td { border-bottom: none; }
+  table.kv tr.sub-row td:first-child { padding-left: 28px; color: var(--muted); font-size: 12.5px; }
+
+  .badge { display: inline-block; padding: 3px 7px; border-radius: 5px; font-size: 11px; font-weight: 700; font-family: var(--font-mono); white-space: nowrap; border: 1px solid transparent; }
+  .b-win { background: var(--brand-soft); color: var(--brand); border-color: #a7f3d0; }
+  .b-loss { background: var(--red-soft); color: var(--red); border-color: #fecdd3; }
+  .b-blue { background: var(--blue-soft); color: var(--blue); border-color: #bfdbfe; }
+  .b-warn { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+  .b-gray { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+  .opp-cell { display: flex; align-items: center; gap: 10px; min-width: 200px; }
+  .opp-cell > div { min-width: 0; }
+  .logo, .crest { flex-shrink: 0; object-fit: contain; background: #fff; border-radius: 4px; display: block; }
+  .opp-name { font-weight: 700; } .opp-sub { font-size: 11.5px; color: var(--muted); }
+
+  /* horizontal bars (HTML, so text stays crisp at any width) */
+  .bars { display: grid; gap: 10px; }
+  .bar-row { display: grid; grid-template-columns: var(--lblw, 110px) 1fr var(--valw, 52px); align-items: center; gap: 10px; font-size: 13px; }
+  .bar-lbl { font-weight: 600; min-width: 0; } .bar-lbl small { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; }
+  .bar-val { font-family: var(--font-mono); font-weight: 700; text-align: right; }
+  .hb { position: relative; height: 16px; background: var(--track); border-radius: 4px; }
+  .hb-fill { height: 100%; border-radius: 4px; min-width: 2px; }
+  .hb-mid { position: absolute; top: -4px; bottom: -4px; left: 50%; border-left: 2px dashed #64748b; }
+  .hb.thin { height: 10px; }
+  .pair { display: grid; gap: 3px; }
+  .split { display: flex; height: 16px; gap: 2px; min-width: 130px; }
+  .split > div { border-radius: 4px; min-width: 3px; }
+  .cellbar { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+  .cellbar .hb { width: 70px; height: 10px; flex-shrink: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--ink-2); margin-bottom: 12px; }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .sec-h { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 10px 0; }
+
+  svg.chart { display: block; max-width: 100%; height: auto; }
+  svg.chart text { font-family: var(--font-sans); }
+  .donut-wrap { display: grid; grid-template-columns: 200px 1fr; gap: 20px; align-items: center; }
+  .insights { margin: 0 0 16px 0; padding: 0; list-style: none; }
+  .insights li { padding: 9px 12px 9px 13px; border-left: 3px solid var(--brand-bright); background: var(--surface-alt); margin-bottom: 6px; font-size: 13.5px; border-radius: 0 6px 6px 0; }
+  .flags { margin: 6px 0 0 0; padding-left: 18px; font-size: 12.5px; color: var(--ink-2); }
+  .flags li { margin-bottom: 3px; }
+  details.gloss summary { cursor: pointer; padding: 12px 16px; font-size: 15px; font-weight: 700; list-style-position: inside; }
+  details.gloss[open] summary { border-bottom: 1px solid var(--border); }
+  .glossary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 24px; font-size: 13px; color: var(--ink-2); padding: 16px; }
+  .glossary-grid b { color: var(--ink); font-family: var(--font-mono); }
+
+  #tip { position: fixed; display: none; background: #0f172a; color: #f8fafc; padding: 8px 11px; border-radius: 6px; font-size: 12.5px; line-height: 1.4; pointer-events: none; z-index: 9999; box-shadow: 0 6px 18px rgba(15,23,42,0.28); max-width: 270px; }
+
+  .btn { display: inline-flex; align-items: center; gap: 6px; background: var(--brand); color: #fff; text-decoration: none; padding: 8px 13px; border-radius: 6px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; }
+  .btn.fb { background: var(--fb); } .btn.ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong); }
+  .btn.disabled { background: #e2e8f0; color: #64748b; pointer-events: none; }
+  .film-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .film-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; cursor: pointer; }
+  .thumb { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(135deg, #0b0f0d 0%, #025922 100%); color: #fff; display: flex; align-items: center; justify-content: center; gap: 18px; overflow: hidden; }
+  .thumb img.shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .thumb .vs { font-family: var(--font-mono); font-size: 22px; font-weight: 800; }
+  .thumb .play { position: absolute; right: 10px; bottom: 10px; width: 42px; height: 42px; border-radius: 50%; background: rgba(0,0,0,0.62); border: 2px solid #fff; display: flex; align-items: center; justify-content: center; }
+  .thumb .play::after { content: ""; border-style: solid; border-width: 8px 0 8px 14px; border-color: transparent transparent transparent #fff; margin-left: 3px; }
+  .thumb.has-shot .play { right: auto; bottom: auto; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; }
+  .thumb .tag { position: absolute; left: 8px; bottom: 8px; background: rgba(0,0,0,0.6); padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+  .thumb.none { opacity: 0.72; }
+  .balcol { min-width: 150px; }
+  .film-body { padding: 11px 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .film-iframe-wrap { position: relative; padding-top: 56.25%; background: #000; border-radius: 8px; overflow: hidden; }
+  .film-iframe-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .help { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; color: var(--ink-2); }
+  .help code { background: #e8eeea; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+
+  .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.56); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 14px; }
+  .modal-bg.open { display: flex; }
+  .modal-card { background: var(--surface); border-radius: 12px; width: 100%; max-width: 700px; max-height: 90vh; overflow-y: auto; border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,0.28); }
+  .modal-hdr { position: sticky; top: 0; background: var(--black); color: #fff; padding: 12px 16px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 10px; z-index: 5; }
+  .close-btn { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 7px 13px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .modal-body { padding: 16px; }
+  .gc-hero { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; text-align: center; padding: 16px 10px; border-bottom: 1px solid var(--border); margin: -16px -16px 16px -16px; background: linear-gradient(90deg, rgba(2,89,34,0.10) 0%, #fff 50%, rgba(11,15,13,0.06) 100%); }
+  .gc-hero .logo, .gc-hero .crest { margin: 0 auto 4px auto; }
+  .gc-team { font-size: 12.5px; font-weight: 800; text-transform: uppercase; }
+  .gc-score { font-family: var(--font-mono); font-size: 34px; font-weight: 800; line-height: 1; }
+  .gc-mid { font-size: 12px; color: var(--muted); }
+  .sec-title { font-size: 14px; font-weight: 700; margin: 0 0 8px 0; }
+  .footnote { font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .note-bar { padding: 11px 16px; border-top: 1px solid var(--border); background: var(--surface-alt); }
+  h2.page-title { margin: 0 0 14px 0; font-size: 20px; font-weight: 800; }
+  .empty { color: var(--muted); text-align: center; padding: 22px; }
+  #lock { display: none; max-width: 420px; margin: 48px auto; padding: 0 16px; }
+  body.locked #lock { display: block; }
+  body.locked nav.team-nav, body.locked main.shell, body.locked .top-links { display: none; }
+  #lock .card-body { display: grid; gap: 12px; }
+  #lock input[type=password] { width: 100%; font-size: 16px; padding: 11px 12px; border: 1px solid var(--border-strong); border-radius: 8px; font-family: var(--font-mono); }
+  #lock input[type=password]:focus { outline: 2px solid var(--brand-bright); }
+  #lock label { font-size: 13px; color: var(--ink-2); display: flex; gap: 8px; align-items: center; }
+  #lock .btn { justify-content: center; padding: 11px 13px; font-size: 14px; }
+  #lock-msg { font-size: 13px; color: var(--red); min-height: 18px; }
+
+  @media (max-width: 900px) {
+    .grid-2, .glossary-grid { grid-template-columns: 1fr; }
+    .film-grid { grid-template-columns: repeat(2, 1fr); }
+    .leaders-strip { grid-template-columns: 1fr; }
+    .leader-cell { border-right: none; border-bottom: 1px solid var(--border); }
+    .leader-cell:last-child { border-bottom: none; }
+  }
+  @media (max-width: 640px) {
+    .kpi-grid, .mini-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    main.shell { padding: 0 10px; margin-top: 12px; } .top-inner, .team-nav-inner { padding-left: 10px; padding-right: 10px; }
+    .top-links, .nav-record-pill { display: none; }
+    .brand-name { font-size: 15px; } .brand-city { font-size: 10px; }
+    .pill-selects { width: 100%; display: grid; grid-template-columns: 1fr 1fr; } .pill-selects select:first-child { grid-column: 1 / -1; }
+    .card-body { padding: 14px 12px; } .card-hdr { padding: 11px 12px; }
+    .modal-bg { align-items: flex-end; padding: 0; }
+    .modal-card { border-radius: 14px 14px 0 0; max-height: 93vh; }
+    .donut-wrap { grid-template-columns: 1fr; justify-items: center; gap: 12px; } .donut-wrap > div { width: 100%; }
+    table.dt .col-name { min-width: 124px; }
+    .nav-tab { padding: 13px 11px; }
+    .opp-cell { min-width: 138px; gap: 8px; }
+    .opp-name { font-size: 13px; } .opp-sub { font-size: 11px; }
+    .balcol { min-width: 104px; } .split { min-width: 100px; }
+    select.pill-select { width: 100%; min-width: 0; }
+    table.dt td, table.dt th { padding-left: 8px; padding-right: 8px; }
+    .film-grid { grid-template-columns: 1fr; }
+    .bar-row { --lblw: 92px; gap: 8px; }
+    .kpi-val { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<div id="tip" role="tooltip"></div>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand-lockup">
+      <a class="brand-logo-link" id="brand-logo" href="https://hockeynanaimo.com/" target="_blank" rel="noopener" title="Nanaimo Minor Hockey Association"></a>
+      <div style="min-width:0;">
+        <div class="brand-city">Nanaimo Minor Hockey Association</div>
+        <div class="brand-name">Nanaimo Clippers U11 Development 'A'</div>
+      </div>
+    </div>
+    <div class="top-links" id="top-links"></div>
+  </div>
+</header>
+
+<div id="lock">
+  <form class="card" id="lock-form" autocomplete="on">
+    <div class="card-hdr"><span class="card-title">Team passphrase</span></div>
+    <div class="card-body">
+      <div style="font-size:13.5px;color:var(--ink-2);">This page is for the team's coaches and families. Enter the passphrase you were given.</div>
+      <input type="text" name="username" value="Clippers U11A" autocomplete="username" hidden>
+      <input type="password" id="lock-pass" autocomplete="current-password" autocapitalize="characters" spellcheck="false" aria-label="Team passphrase">
+      <label><input type="checkbox" id="lock-keep" checked> Stay unlocked on this device</label>
+      <button class="btn" type="submit" id="lock-go">Unlock</button>
+      <div id="lock-msg" role="status"></div>
+    </div>
+  </form>
+</div>
+
+<nav class="team-nav">
+  <div class="team-nav-inner">
+    <div class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="p-home">Home</button>
+      <button class="nav-tab" data-tab="p-stats">Stats</button>
+      <button class="nav-tab" data-tab="p-schedule">Schedule</button>
+      <button class="nav-tab" data-tab="p-roster">Roster</button>
+      <button class="nav-tab" data-tab="p-film">Film Room</button>
+    </div>
+    <span class="nav-record-pill" id="nav-record-pill"></span>
+  </div>
+</nav>
+
+<main class="shell">
+  <div class="filter-bar">
+    <div class="pill-selects">
+      <select class="pill-select" id="sel-scope" aria-label="Game scope">
+        <option value="ALL">2026-27 full season</option>
+        <option value="PAPER">Charted games only</option>
+        <option value="NOPAPER">Uncharted games only</option>
+      </select>
+      <select class="pill-select" id="sel-cat" aria-label="Schedule block"></select>
+      <select class="pill-select" id="sel-site" aria-label="Venue">
+        <option value="ALL">All venues</option>
+        <option value="Home">Home</option>
+        <option value="Away">Away</option>
+        <option value="Neutral">Neutral site</option>
+      </select>
+    </div>
+    <div class="muted" id="filter-meta"></div>
+  </div>
+
+  <div id="p-home" class="pane active">
+    <div class="kpi-grid" id="home-kpis"></div>
+    <div class="card">
+      <div class="card-hdr"><span class="card-title">Team Leaders</span><span class="card-meta" id="home-leaders-meta"></span></div>
+      <div class="leaders-strip" id="home-leaders"></div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><div class="card-hdr"><span class="card-title">Team Trends</span><span class="card-meta">Per charted game</span></div><div id="home-trends"></div></div>
+      <div class="card"><div class="card-hdr"><span class="card-title">Upcoming &amp; Recent</span><span class="card-meta">Tap a game for Gamecast</span></div><div class="tbl-wrap" id="home-recent"></div></div>
+    </div>
+    <div class="card"><div class="card-hdr"><span class="card-title">Shot Share by Game</span><span class="card-meta">Nanaimo's share of all shots; 50% is an even game</span></div><div class="card-body" id="home-sf-games"></div></div>
+    <div class="grid-2">
+      <div class="card"><div class="card-hdr"><span class="card-title">Shot Share by Period</span><span class="card-meta" id="home-per-meta"></span></div><div class="card-body" id="home-period"></div></div>
+      <div class="card"><div class="card-hdr"><span class="card-title">Goalie Crease Share</span><span class="card-meta">Share of periods played</span></div><div class="card-body" id="home-donut"></div></div>
+    </div>
+    <div class="card"><div class="card-hdr"><span class="card-title">Rest &amp; Fatigue</span><span class="card-meta">How results change with less rest</span></div><div id="home-rest"></div></div>
+    <div class="card"><div class="card-hdr"><span class="card-title">Discipline: Nanaimo vs Opponents</span><span class="card-meta">Charted games</span></div><div class="card-body" id="home-discipline"></div></div>
+  </div>
+
+  <div id="p-stats" class="pane">
+    <h2 class="page-title">Stats 2026-27</h2>
+    <div class="sub-tabs">
+      <button class="sub-tab active" data-st="SKATING">Skating</button>
+      <button class="sub-tab" data-st="GOALTENDING">Goaltending</button>
+      <button class="sub-tab" data-st="TEAM">Team</button>
+    </div>
+    <div id="stats-body"></div>
+    <div class="card"><details class="gloss" id="gloss"><summary>Glossary</summary><div class="glossary-grid" id="glossary"></div></details></div>
+  </div>
+
+  <div id="p-schedule" class="pane"><h2 class="page-title">Schedule &amp; Results 2026-27</h2><div id="schedule-body"></div></div>
+  <div id="p-roster" class="pane"><h2 class="page-title">Roster</h2><div id="roster-body"></div></div>
+  <div id="p-film" class="pane"><h2 class="page-title">Film Room</h2><div id="film-body"></div></div>
+</main>
+
+<div class="modal-bg" id="modal">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-hdr"><span id="modal-title">Gamecast</span><button class="close-btn" id="modal-close">Close</button></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+// Data: the page first shows the copy built into it, then looks for season_data.json and videos.csv
+// in its own folder and uses those instead. Replace those two files on the server to update the page.
+const EMBED = null;
+let M, LOGOS, TEAM, OPP, ROSTER, GAMES, PM, OTM, CATS, DATA_SRC = "built-in";
+const STATE = { scope: "ALL", cat: "ALL", site: "ALL", sub: "SKATING" };
+const SORTS = { sk: { l: "G", dir: -1 }, gk: { l: "SV%", dir: -1 } };
+
+// ---------- helpers
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pct = (n, d, dec = 1) => d ? (n / d * 100).toFixed(dec) + "%" : "-";
+const num = (v, dec = 1) => Number.isFinite(v) ? v.toFixed(dec) : "-";
+const per = (n, d, dec = 1) => d ? (n / d).toFixed(dec) : "-";
+const sv3 = (sv, sa) => !sa ? "-" : (sv / sa >= 1 ? "1.000" : (sv / sa).toFixed(3).replace(/^0/, ""));
+const sign = n => n > 0 ? "+" + n : String(n);
+const signE = n => n === 0 ? "even" : sign(n);
+const mmss = m => { if (!Number.isFinite(m)) return "-"; const a = Math.floor(m), b = Math.round((m - a) * 60); return a + ":" + String(b).padStart(2, "0"); };
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const dayNum = iso => { const [y, m, d] = iso.split("-").map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
+function fmtDate(iso, withDow) { const [y, m, d] = iso.split("-").map(Number); const dt = new Date(Date.UTC(y, m - 1, d)); return (withDow ? DOW[dt.getUTCDay()] + " " : "") + MONTHS[m - 1] + " " + d; }
+function fmtTime(t) { if (!t) return "-"; let [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "pm" : "am"; h = h % 12 || 12; return h + ":" + String(m).padStart(2, "0") + " " + ap; }
+const mins = t => { const [h, m] = (t || "0:0").split(":").map(Number); return h * 60 + m; };
+const oppName = k => (OPP[k] || {}).name || k;
+const oppShort = k => (OPP[k] || {}).short || k;
+const player = j => ROSTER.find(r => r.jersey === j) || { jersey: j, name: "#" + j, short: "#" + j, pos: "?" };
+const catLabel = g => (M.category_labels[g.category] || g.category) + (g.category_guess ? " (expected)" : "");
+const td = (html, v, cls) => `<td${cls ? ` class="${cls}"` : ""}${v !== undefined && v !== null ? ` data-v="${v}"` : ""}>${html}</td>`;
+const thh = (l, cls) => `<th${cls ? ` class="${cls}"` : ""}${TIPS[l] ? ` data-tip="${l}"` : ""}>${l}</th>`;
+const empty = t => `<div class="empty">${t}</div>`;
+const narrow = () => window.innerWidth <= 640;
+
+function crestSvg(key, size) {
+  const color = key === "NAN" ? "#025922" : ((OPP[key] || {}).color || "#64748b");
+  const ab = key === "TBD" ? "?" : key;
+  const label = key === "NAN" ? "Nanaimo Clippers" : oppName(key);
+  return `<svg class="crest" width="${size}" height="${size}" viewBox="0 0 40 40" role="img" aria-label="${esc(label)} crest"><path d="M20 2 36 8v12c0 10-8 16-16 18C12 36 4 30 4 20V8z" fill="${color}" stroke="#ffffff" stroke-width="1.5"/><text x="20" y="${ab.length > 2 ? 24 : 25}" text-anchor="middle" font-size="${ab.length > 2 ? 11 : 13}" font-weight="800" fill="#ffffff" font-family="Arial, sans-serif">${esc(ab)}</text></svg>`;
+}
+function logo(key, size = 28) {
+  const L = LOGOS[key];
+  if (!L || !L.url || L.enabled === false) return crestSvg(key, size);
+  const label = key === "NAN" ? "Nanaimo Clippers" : oppName(key);
+  return `<img class="logo" width="${size}" height="${size}" loading="lazy" decoding="async" src="${esc(L.url)}" alt="${esc(label)} logo" data-key="${key}" data-alt="${esc(L.alt_url || "")}" onerror="logoFail(this)">`;
+}
+function logoFail(img) {
+  if (img.dataset.alt && !img.dataset.tried) { img.dataset.tried = "1"; img.src = img.dataset.alt; return; }
+  const s = document.createElement("span"); s.innerHTML = crestSvg(img.dataset.key, img.getAttribute("width") || 28);
+  img.replaceWith(s.firstChild);
+}
+
+// ---------- definitions (tooltips + glossary)
+let TIPS = {};
+function buildTips() {
+  TIPS = {
+    "GP": "Games played. For skaters this is charted games, because the clipboard does not record who dressed.",
+    "SF%": "Shot share. Nanaimo shots divided by all shots in the game. Above 50% means the team had the puck going the right way more often.",
+    "1ST SF%": "Shot share in the first period only.",
+    "3RD SF%": "Shot share in the third period only. Compare it with the first period to see whether the team fades or finishes strong.",
+    "Sh%": "Team shooting percentage. Goals divided by shots on goal.",
+    "SV%": "Save percentage. Saves divided by shots against.",
+    "PDO": "Shooting % plus save %. Sits near 100 over time. Well above 100 usually cools off; well below usually bounces back.",
+    "PP%": "Power play. Goals scored with the man advantage divided by chances.",
+    "Net PP%": "Power play goals minus shorthanded goals allowed, divided by chances. Shows what the power play really netted.",
+    "PK%": "Penalty kill. Kills divided by times shorthanded, read from the running fractions on each sheet.",
+    "ST IDX": "Special teams index. PP% plus PK%. 100 is break-even; higher means special teams are winning games.",
+    "FO%": "Faceoff win percentage. Only tracked on sheets from Dec 4 onward.",
+    "PEN/G": "Penalties taken per game, offsetting minors included.",
+    "PIM/G": "Estimated penalty minutes per game at 2 minutes per minor (4 where the sheet says so).",
+    "NET DISC": "Net discipline. Penalties drawn minus penalties taken. Positive means the opponent sat more often than Nanaimo did.",
+    "NAN SHARE": "Of all penalties of this kind called in charted games, the share that went against Nanaimo. Under 50% means opponents took more of them.",
+    "NAN %": "Share of Nanaimo's own penalties that were this infraction.",
+    "OPP %": "Share of the opponents' penalties that were this infraction.",
+    "CONS": "Scoring consistency. Share of charted games in which the player scored at least once.",
+    "MG": "Multi-goal games. Games with two or more goals.",
+    "3+G": "Hat-trick games. Games with three or more goals.",
+    "NON-OFF": "Non-offsetting penalties. These put the team shorthanded.",
+    "OFF": "Offsetting penalties. A player from each team went off, so manpower stayed even.",
+    "G:PEN": "Goals per penalty taken. Above 1.0 means the player scores more often than he sits.",
+    "STK": "Stick infractions: hooking, slashing, tripping, holding, cross-checking.",
+    "PHY": "Physical infractions: body checking, roughing, head contact, boarding, interference.",
+    "%TM G": "Share of the team's goals in charted games.",
+    "G/GP": "Goals per charted game.",
+    "A": "Assists. Not recorded on the clipboard sheets, so shown as a dash.",
+    "PTS": "Points. Equal to goals until assists are available.",
+    "GS": "Games started in goal.", "REL": "Relief appearances.",
+    "PER": "Regulation periods played. Halves of a period count as 0.5.",
+    "TOI": `Estimated time on ice: ${PM} minutes per period plus ${OTM} per overtime. The sheets do not record a game clock.`,
+    "TOI/G": "Average estimated time on ice per appearance.",
+    "GAA 45": "Goals against per 45 minutes, the length of a U11 game at 15-minute periods.",
+    "GAA 60": "Goals against scaled to 60 minutes, for comparison with older levels.",
+    "SA/45": "Shots against per 45 minutes. Shows workload regardless of how many periods a goalie played.",
+    "MIN/GA": "Minutes played per goal allowed. Higher is better.",
+    "SO": "Shutouts. Full game played with no goals against.",
+    "SF/G": "Shots for per game.", "SA/G": "Shots against per game.",
+    "GF/G": "Goals for per game.", "GA/G": "Goals against per game.",
+    "DRAWN/G": "Opponent penalties per game.",
+    "CHARTED": "Games in this row that have a clipboard sheet. Shot, special teams and goalie columns use only these."
+  };
+}
+const GLOSSARY = ["GP", "SF%", "3RD SF%", "Sh%", "SV%", "PDO", "PP%", "Net PP%", "PK%", "ST IDX", "FO%", "PEN/G", "PIM/G", "NET DISC", "NAN SHARE", "CONS", "MG", "3+G", "NON-OFF", "OFF", "G:PEN", "STK", "PHY", "%TM G", "A", "PER", "TOI", "GAA 45", "GAA 60", "SA/45", "MIN/GA", "SO", "CHARTED"];
+
+// ---------- data setup
+function setData(d) {
+  M = d.master; LOGOS = d.logos || {};
+  TEAM = M.team; OPP = M.opponents; ROSTER = M.roster; GAMES = M.games;
+  PM = TEAM.period_minutes; OTM = TEAM.ot_minutes;
+  const pref = ["Div 1", "Playoffs", "Placement", "Exhibition"], seen = [];
+  GAMES.forEach(g => { if (g.category !== "TBD" && !seen.includes(g.category)) seen.push(g.category); });
+  CATS = [...pref.filter(c => seen.includes(c)), ...seen.filter(c => !pref.includes(c))];
+  // rest before each game, from the full schedule
+  const order = [...GAMES].sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  order.forEach((g, i) => {
+    const prev = order[i - 1], d0 = dayNum(g.date);
+    const in3 = order.slice(0, i + 1).filter(x => d0 - dayNum(x.date) <= 2).length;
+    let bucket = "rest", gap = null, hrs = null;
+    if (prev) {
+      gap = d0 - dayNum(prev.date); hrs = gap * 24 + (mins(g.time) - mins(prev.time)) / 60;
+      bucket = gap === 0 ? "same" : gap === 1 ? "b2b" : "rest";
+    }
+    g.rest = { bucket, gap, hrs, in3 };
+  });
+  buildTips();
+  if (d.videos) applyVideos(d.videos);
+}
+function normTime(t) {
+  const m = String(t || "").trim().match(/^(\d{1,2}):(\d{2})\s*([ap]m)?$/i); if (!m) return "";
+  let h = +m[1]; if (m[3]) { const p = m[3].toLowerCase(); if (p === "pm" && h < 12) h += 12; if (p === "am" && h === 12) h = 0; }
+  return String(h).padStart(2, "0") + ":" + m[2];
+}
+function videoOf(url, embedFlag) {
+  url = String(url || "").trim(); if (!/^https?:\/\//i.test(url)) return null;
+  const yt = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  if (yt) return { url, kind: "youtube", id: yt[1], embed: true };
+  if (/facebook\.com|fb\.watch|fb\.com/i.test(url)) return { url, kind: "facebook", embed: /^(y|yes|true|1|public)$/i.test(String(embedFlag || "").trim()) };
+  return { url, kind: "link", embed: false };
+}
+function applyVideos(rows) {
+  GAMES.forEach(g => { g.video = null; });
+  (rows || []).forEach(r => {
+    const date = String(r.date || "").trim(), v = videoOf(r.video_url, r.embed);
+    if (date.toLowerCase() === "hub") { if (v) TEAM.team_facebook_url = v.url; return; }
+    if (!v) return;
+    const t = normTime(r.time), same = GAMES.filter(g => g.date === date);
+    const g = same.find(x => t && x.time === t) || (same.length === 1 ? same[0] : same.find(x => String(r.opponent || "").toLowerCase().includes(oppShort(x.opp).toLowerCase())));
+    if (g) g.video = v;
+  });
+}
+function parseCsv(text) {
+  const rows = []; let row = [], cur = "", q = false;
+  text = text.replace(/^﻿/, "");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(cur); cur = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cur); cur = ""; if (row.some(x => x !== "")) rows.push(row); row = []; }
+    else cur += c;
+  }
+  row.push(cur); if (row.some(x => x !== "")) rows.push(row);
+  if (!rows.length) return [];
+  const head = rows[0].map(h => h.trim().toLowerCase());
+  return rows.slice(1).map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || "").trim()])));
+}
+async function loadLive() {
+  if (location.protocol === "file:") return;
+  const bust = "?t=" + Date.now();
+  try {
+    const r = await fetch("season_data.json" + bust, { cache: "no-store" });
+    if (r.ok) { const d = await r.json(); if (d && d.master && Array.isArray(d.master.games)) { setData({ master: d.master, logos: d.logos || LOGOS }); DATA_SRC = "season_data.json"; } }
+  } catch (e) { /* keep the built-in copy */ }
+  try {
+    const r = await fetch("videos.csv" + bust, { cache: "no-store" });
+    if (r.ok) applyVideos(parseCsv(await r.text()));
+  } catch (e) { /* keep built-in video links */ }
+  fillStatic(); renderAll();
+}
+
+// ---------- filtering + aggregation
+function filtered() {
+  let all = GAMES.slice();
+  if (STATE.cat !== "ALL") all = all.filter(g => g.category === STATE.cat);
+  if (STATE.site !== "ALL") all = all.filter(g => g.site === STATE.site);
+  let played = all.filter(g => g.status === "Final");
+  if (STATE.scope === "PAPER") played = played.filter(g => g.paper);
+  if (STATE.scope === "NOPAPER") played = played.filter(g => !g.paper);
+  const upcoming = STATE.scope === "ALL" ? all.filter(g => g.status !== "Final") : [];
+  return { played, upcoming, paper: played.filter(g => g.paper) };
+}
+function newGoalie(r) { return { jersey: r.jersey, name: r.name, short: r.short, gp: 0, gs: 0, rel: 0, w: 0, l: 0, per: 0, ot: 0, toi: 0, sa: 0, ga: 0, so: 0 }; }
+function agg(list) {
+  const a = { gp: list.length, w: 0, l: 0, t: 0, otl: 0, gf: 0, ga: 0,
+    n: 0, sf: 0, sa: 0, per: { p1: [0, 0], p2: [0, 0], p3: [0, 0], ot: [0, 0] }, otGames: 0, gfA: 0, gaA: 0,
+    ppG: 0, ppO: 0, pkK: 0, pkO: 0, shgf: 0, shga: 0, shUn: 0, foN: 0, foO: 0, foGP: 0,
+    nanPen: 0, nanPim: 0, nanNonOff: 0, oppPen: 0, oppPim: 0, oppNonOff: 0, out: [0, 0, 0], outBy: [0, 0, 0], even: [0, 0, 0],
+    inf: {}, kind: { Stick: 0, Physical: 0, Other: 0 }, oppKind: { Stick: 0, Physical: 0, Other: 0 }, goalies: {} };
+  ROSTER.filter(r => r.pos === "G").forEach(r => a.goalies[r.jersey] = newGoalie(r));
+  list.forEach(g => {
+    const s = g.score; a.gf += s.gf; a.ga += s.ga;
+    if (s.result === "W") a.w++; else if (s.result === "L") { a.l++; if (s.decided !== "REG") a.otl++; } else a.t++;
+    const p = g.paper; if (!p) return;
+    a.n++;
+    const ns = p.shots.nan, os = p.shots.opp;
+    a.sf += ns.total; a.sa += os.total;
+    ["p1", "p2", "p3", "ot"].forEach(k => { a.per[k][0] += ns[k]; a.per[k][1] += os[k]; });
+    if (ns.ot || os.ot) a.otGames++;
+    a.gfA += p.goals_actual; a.gaA += p.goalies.reduce((x, gl) => x + (gl.ga || 0), 0);
+    a.ppG += p.pp.g; a.ppO += p.pp.opp; a.pkK += p.pk.kills; a.pkO += p.pk.opp;
+    a.shgf += p.shgf; a.shga += p.shga; a.shUn += p.sh_unassigned;
+    if (p.faceoffs) { a.foGP++; a.foN += p.faceoffs.nan; a.foO += p.faceoffs.opp; }
+    a.nanPen += p.nan_pens.length; a.nanPim += p.nan_pim; a.oppPen += p.opp_pens.length; a.oppPim += p.opp_pim;
+    const tally = (x, side) => { const e = a.inf[x.infraction] || (a.inf[x.infraction] = { nan: 0, opp: 0, kind: x.kind }); e[side]++; };
+    p.nan_pens.forEach(x => { if (!x.offset) a.nanNonOff++; a.kind[x.kind]++; tally(x, "nan"); });
+    p.opp_pens.forEach(x => { if (!x.offset) a.oppNonOff++; a.oppKind[x.kind]++; tally(x, "opp"); });
+    const bucket = ns.total > os.total ? a.out : ns.total < os.total ? a.outBy : a.even;
+    bucket[s.result === "W" ? 0 : s.result === "L" ? 1 : 2]++;
+    p.goalies.forEach(gl => {
+      const q = a.goalies[gl.jersey] || (a.goalies[gl.jersey] = newGoalie(player(gl.jersey)));
+      q.gp++; if (gl.role === "starter") q.gs++; else q.rel++;
+      if (gl.decision === "W") q.w++; else if (gl.decision === "L") q.l++;
+      q.per += gl.periods; q.ot += gl.ot_periods || 0; q.toi += gl.periods * PM + (gl.ot_periods || 0) * OTM;
+      q.sa += gl.sa; q.ga += gl.ga || 0;
+      if (gl.ga === 0 && gl.periods >= 3) q.so++;
+    });
+  });
+  Object.values(a.goalies).forEach(q => {
+    q.sv = q.sa - q.ga; q.svPct = q.sa ? q.sv / q.sa : -1; q.toiPerG = q.gp ? q.toi / q.gp : 0;
+    q.gaa45 = q.toi ? q.ga / q.toi * 45 : 0; q.gaa60 = q.toi ? q.ga / q.toi * 60 : 0;
+    q.sa45 = q.toi ? q.sa / q.toi * 45 : 0; q.minPerGa = q.ga ? q.toi / q.ga : Infinity;
+  });
+  const share = v => v[0] + v[1] ? v[0] / (v[0] + v[1]) * 100 : NaN;
+  a.sfPct = share([a.sf, a.sa]); a.sf1 = share(a.per.p1); a.sf3 = share(a.per.p3);
+  a.shPct = a.sf ? a.gfA / a.sf * 100 : NaN; a.svPct = a.sa ? (a.sa - a.gaA) / a.sa * 100 : NaN;
+  a.pdo = a.shPct + a.svPct;
+  a.ppPct = a.ppO ? a.ppG / a.ppO * 100 : NaN; a.netPp = a.ppO ? (a.ppG - a.shga) / a.ppO * 100 : NaN;
+  a.pkPct = a.pkO ? a.pkK / a.pkO * 100 : NaN; a.stIdx = a.ppPct + a.pkPct;
+  a.foPct = a.foN + a.foO ? a.foN / (a.foN + a.foO) * 100 : NaN;
+  a.netDisc = a.oppPen - a.nanPen;
+  return a;
+}
+function skaterRows(paperGames) {
+  const n = paperGames.length; let teamGoals = 0;
+  const rows = ROSTER.filter(r => r.pos !== "G").map(r => {
+    const j = r.jersey; const o = { ...r, gp: n, goals: 0, gwg: 0, mg: 0, ht: 0, pens: 0, nonOff: 0, off: 0, pim: 0, stick: 0, phys: 0, other: 0, seen: 0 };
+    paperGames.forEach(g => {
+      const p = g.paper; const c = p.goals.filter(x => x === j).length; const pn = p.nan_pens.filter(x => x.jersey === j);
+      if (c || pn.length) o.seen++;
+      o.goals += c; if (c >= 1) o.gwg++; if (c >= 2) o.mg++; if (c >= 3) o.ht++;
+      pn.forEach(x => { o.pens++; x.offset ? o.off++ : o.nonOff++; o.pim += x.pim; x.kind === "Stick" ? o.stick++ : x.kind === "Physical" ? o.phys++ : o.other++; });
+    });
+    if (r.pos === "AP") o.gp = o.seen;
+    o.pts = o.goals; o.gpg = o.gp ? o.goals / o.gp : 0; o.cons = o.gp ? o.gwg / o.gp * 100 : 0;
+    o.pimPg = o.gp ? o.pim / o.gp : 0; o.gPen = o.pens ? o.goals / o.pens : (o.goals ? Infinity : -1);
+    teamGoals += o.goals; return o;
+  });
+  rows.forEach(o => o.pctG = teamGoals ? o.goals / teamGoals * 100 : 0);
+  return { rows, teamGoals, n };
+}
+const recStr = a => `${a.w}-${a.l}-${a.t}`;
+const recVal = a => a.gp ? ((a.w + a.t / 2) / a.gp).toFixed(4) : "";
+const triStr = t => t[2] ? `${t[0]}-${t[1]}-${t[2]}` : `${t[0]}-${t[1]}`;
+
+// ---------- tooltip
+const tipEl = $("tip"); let tipTimer = null;
+function showTip(x, y, text) {
+  tipEl.textContent = text; tipEl.style.display = "block";
+  const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+  let left = x + 12, top = y + 14;
+  if (left + w > window.innerWidth - 8) left = Math.max(8, x - w - 8);
+  if (top + h > window.innerHeight - 8) top = Math.max(8, y - h - 10);
+  tipEl.style.left = left + "px"; tipEl.style.top = top + "px";
+}
+function hideTip() { tipEl.style.display = "none"; }
+const tipText = el => TIPS[el.dataset.tip] || el.dataset.tip;
+document.addEventListener("mousemove", e => { const t = e.target.closest && e.target.closest("[data-tip]"); if (t) showTip(e.clientX, e.clientY, tipText(t)); else if (!tipTimer) hideTip(); });
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest("[data-tip]");
+  clearTimeout(tipTimer); tipTimer = null;
+  if (!t) { hideTip(); return; }
+  const r = t.getBoundingClientRect();
+  showTip(r.left + r.width / 2, r.bottom, tipText(t));
+  tipTimer = setTimeout(() => { hideTip(); tipTimer = null; }, 4500);
+}, true);
+window.addEventListener("scroll", () => { if (tipTimer) { clearTimeout(tipTimer); tipTimer = null; } hideTip(); }, { passive: true });
+
+// ---------- sortable tables (every table with data-tkey; the choice sticks while you filter)
+function cellVal(c) {
+  if (!c) return null;
+  if (c.dataset.v !== undefined) { if (c.dataset.v === "") return null; const n = Number(c.dataset.v); return Number.isNaN(n) ? c.dataset.v.toLowerCase() : n; }
+  const t = c.textContent.trim(); if (t === "" || t === "-") return null;
+  const n = Number(t.replace(/[%,+]/g, "")); return Number.isNaN(n) ? t.toLowerCase() : n;
+}
+function sortTable(t) {
+  const ths = [...t.tHead.rows[0].cells], st = SORTS[t.dataset.tkey];
+  ths.forEach(th => { if (!th.dataset.l) th.dataset.l = th.textContent.trim(); th.classList.add("sort"); th.classList.remove("sorted-col"); const a = th.querySelector(".arr"); if (a) a.remove(); });
+  if (!st) return;
+  const idx = ths.findIndex(th => th.dataset.l === st.l); if (idx < 0) return;
+  ths[idx].classList.add("sorted-col"); ths[idx].insertAdjacentHTML("beforeend", `<span class="arr">${st.dir < 0 ? " &#9662;" : " &#9652;"}</span>`);
+  [...t.tBodies].forEach(tb => {
+    const fixed = [], rows = [];
+    [...tb.rows].forEach(r => (r.classList.contains("grp") || r.cells.length !== ths.length ? fixed : rows).push(r));
+    rows.sort((a, b) => {
+      const x = cellVal(a.cells[idx]), y = cellVal(b.cells[idx]);
+      if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1;
+      if (typeof x === "number" && typeof y === "number") return (x - y) * st.dir;
+      if (typeof x !== typeof y) return typeof x === "number" ? -1 : 1;
+      return x.localeCompare(y) * st.dir;
+    });
+    tb.append(...fixed, ...rows);
+    rows.forEach(r => [...r.cells].forEach((c, i) => c.classList.toggle("sorted-col", i === idx)));
+  });
+}
+function applySorts(root) { (root || document).querySelectorAll("table[data-tkey]").forEach(sortTable); }
+function headerClick(th) {
+  const t = th.closest("table"), key = t.dataset.tkey, l = th.dataset.l || th.textContent.trim(), cur = SORTS[key];
+  if (cur && cur.l === l) cur.dir *= -1;
+  else {
+    let v = null; const n = t.tHead.rows[0].cells.length;
+    for (const tb of t.tBodies) { for (const r of tb.rows) { if (r.cells.length === n && !r.classList.contains("grp")) { v = cellVal(r.cells[th.cellIndex]); if (v !== null) break; } } if (v !== null) break; }
+    SORTS[key] = { l, dir: typeof v === "number" ? -1 : 1 };
+  }
+  sortTable(t);
+}
+
+// ---------- shared fragments
+const resVal = g => g.status !== "Final" ? "" : ({ W: 2, T: 1, L: 0 }[g.score.result] + (g.score.gf - g.score.ga) / 100).toFixed(2);
+function resBadge(g) {
+  if (g.status !== "Final") return `<span class="badge b-blue">${g.status === "Upcoming" ? "Upcoming" : "No score"}</span>`;
+  const s = g.score, cls = s.result === "W" ? "b-win" : s.result === "L" ? "b-loss" : "b-warn";
+  return `<span class="badge ${cls}">${s.result} ${s.gf}-${s.ga}${s.decided === "REG" ? "" : " " + s.decided}</span>`;
+}
+function oppCell(g, size = 28, sub) {
+  const vs = g.designation === "Home" ? "vs" : "at";
+  return `<div class="opp-cell">${logo(g.opp, size)}<div><div class="opp-name"><span class="muted" style="font-weight:500;">${vs}</span> ${esc(oppName(g.opp))}</div><div class="opp-sub">${sub !== undefined ? sub : esc(catLabel(g))}</div></div></div>`;
+}
+function leaderCell(cat, p, val, isG) {
+  return `<div class="leader-cell" data-player="${p.jersey}"><div class="leader-cat">${cat}</div><div class="leader-body"><div class="jersey-avatar ${isG ? "goalie" : ""}">#${p.jersey}</div><div><div class="leader-name">${esc(p.short)}<span class="leader-pos">${isG ? "G" : p.pos}</span></div><div class="leader-num">${val}</div></div></div></div>`;
+}
+const dateCell = g => td(`<b>${fmtDate(g.date, true)}</b><br><span class="muted" style="font-size:12px;">${fmtTime(g.time)}</span>`, g.date.replace(/-/g, "") + g.time.replace(":", ""), "nowrap");
+const hb = (p, color, mid, cls) => `<div class="hb ${cls || ""}"><div class="hb-fill" style="width:${Math.max(0, Math.min(100, p)).toFixed(1)}%;background:${color}"></div>${mid ? '<div class="hb-mid"></div>' : ""}</div>`;
+const cellBar = (p, color) => Number.isFinite(p) ? `<div class="cellbar">${hb(p, color, true)}<span>${p.toFixed(1)}%</span></div>` : "-";
+
+// ---------- charts
+function periodChart(a) {
+  if (!a.n) return empty("No charted games in this filter.");
+  const rows = [["1st period", a.per.p1], ["2nd period", a.per.p2], ["3rd period", a.per.p3]];
+  if (a.per.ot[0] + a.per.ot[1]) rows.push(["Overtime", a.per.ot]);
+  const bars = rows.map(([l, v]) => { const tot = v[0] + v[1], p = tot ? v[0] / tot * 100 : 0;
+    return `<div class="bar-row" data-tip="${l}: ${v[0]} shots for, ${v[1]} against (${sign(v[0] - v[1])})"><div class="bar-lbl">${l}</div>${hb(p, "var(--nan)", true)}<div class="bar-val">${tot ? p.toFixed(1) + "%" : "-"}</div></div>`; }).join("");
+  const tbl = `<div class="tbl-wrap" style="margin-top:16px;"><table class="dt num" data-tkey="per"><thead><tr><th class="l">Period</th><th>SF</th><th>SA</th><th>Diff</th><th>SF/G</th><th>SA/G</th></tr></thead><tbody>${rows.map(([l, v], i) => {
+    const d = v[0] - v[1], gp = l === "Overtime" ? a.otGames : a.n;
+    return `<tr>${td(`<b>${l}</b>`, i, "l")}<td>${v[0]}</td><td>${v[1]}</td>${td(sign(d), d, d >= 0 ? "pos" : "neg")}<td>${per(v[0], gp)}</td><td>${per(v[1], gp)}</td></tr>`;
+  }).join("")}</tbody></table></div>`;
+  return `<div class="bars">${bars}</div>${tbl}`;
+}
+function sfGameChart(paperGames) {
+  if (!paperGames.length) return empty("No charted games in this filter.");
+  const val = g => g.paper.shots.nan.total / (g.paper.shots.nan.total + g.paper.shots.opp.total) * 100;
+  const tip = g => `${fmtDate(g.date)} ${oppShort(g.opp)}: shots ${g.paper.shots.nan.total}-${g.paper.shots.opp.total}, result ${g.score.result} ${g.score.gf}-${g.score.ga}`;
+  if (narrow()) return `<div class="bars" style="--lblw:104px;">${paperGames.map(g => `<div class="bar-row" data-game="${g.id}" style="cursor:pointer" data-tip="${esc(tip(g))}"><div class="bar-lbl">${esc(g.opp)} <span class="muted" style="font-weight:400;">${fmtDate(g.date)}</span><small>${g.score.result} ${g.score.gf}-${g.score.ga}</small></div>${hb(val(g), "var(--nan)", true)}<div class="bar-val">${val(g).toFixed(0)}%</div></div>`).join("")}</div>`;
+  const n = paperGames.length, W = Math.max(Math.min(1216, window.innerWidth - 66), n * 56 + 50), H = 250, padL = 36, padR = 8, padT = 22, padB = 58, plotW = W - padL - padR, plotH = H - padT - padB;
+  const slot = plotW / n, bw = Math.min(46, slot * 0.46), y = v => padT + plotH * (1 - v / 100);
+  let s = "";
+  [0, 25, 50, 75, 100].forEach(t => { s += `<line x1="${padL}" y1="${y(t)}" x2="${W - padR}" y2="${y(t)}" stroke="${t === 50 ? "#64748b" : "#e6ebe8"}" ${t === 50 ? 'stroke-dasharray="4 4" stroke-width="1.5"' : ""}/><text x="${padL - 8}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="#5d6e64">${t}%</text>`; });
+  paperGames.forEach((g, i) => {
+    const v = val(g), cx = padL + slot * i + slot / 2, top = y(v), r = Math.min(4, y(0) - top);
+    s += `<path d="M${cx - bw / 2} ${y(0)}V${top + r}q0-${r} ${r}-${r}h${bw - 2 * r}q${r} 0 ${r} ${r}V${y(0)}z" fill="#107f36"/>
+      <text x="${cx}" y="${top - 6}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b0f0d">${v.toFixed(0)}%</text>
+      <text x="${cx}" y="${H - 38}" text-anchor="middle" font-size="12" font-weight="700" fill="#0b0f0d">${esc(g.opp)}</text>
+      <text x="${cx}" y="${H - 22}" text-anchor="middle" font-size="11" fill="#5d6e64">${fmtDate(g.date)}</text>
+      <text x="${cx}" y="${H - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#2c3a32">${g.score.result} ${g.score.gf}-${g.score.ga}</text>
+      <rect x="${cx - slot / 2}" y="${padT}" width="${slot}" height="${plotH + padB}" fill="transparent" style="cursor:pointer" data-game="${g.id}" data-tip="${esc(tip(g))}"/>`;
+  });
+  return `<div class="tbl-wrap"><svg class="chart" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Shot share by game">${s}</svg></div>`;
+}
+function donut(a) {
+  const gl = Object.values(a.goalies).filter(q => q.per > 0).sort((x, y) => y.per - x.per);
+  const total = gl.reduce((s, q) => s + q.per, 0);
+  if (!total) return empty("No charted games in this filter.");
+  const colors = { 31: "#107f36", 30: "#1d4ed8" }, R = 66, C = 2 * Math.PI * R, gap = gl.length > 1 ? 3 : 0;
+  let off = 0, arcs = "";
+  gl.forEach(q => {
+    const len = q.per / total * C, col = colors[q.jersey] || "#94a3b8";
+    arcs += `<circle cx="100" cy="100" r="${R}" fill="none" stroke="${col}" stroke-width="28" stroke-dasharray="${Math.max(0, len - gap)} ${C - Math.max(0, len - gap)}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)" data-tip="#${q.jersey} ${esc(q.name)}: ${q.per} of ${total} periods (${(q.per / total * 100).toFixed(1)}%)"/>`;
+    off += len;
+  });
+  const rows = gl.map(q => `<tr class="click-row" data-player="${q.jersey}">${td(`<i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${colors[q.jersey] || "#94a3b8"};margin-right:8px;"></i><b>#${q.jersey} ${esc(q.short)}</b>`, q.jersey, "l")}${td(`<b>${(q.per / total * 100).toFixed(1)}%</b>`, q.per / total * 100)}<td>${q.per}</td><td>${q.gp}</td></tr>`).join("");
+  return `<div class="donut-wrap"><svg class="chart" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Goalie share of periods played">${arcs}<text x="100" y="97" text-anchor="middle" font-size="30" font-weight="800" fill="#0b0f0d" font-family="ui-monospace, Menlo, monospace">${total}</text><text x="100" y="117" text-anchor="middle" font-size="12" fill="#5d6e64">periods</text></svg>
+    <div class="tbl-wrap"><table class="dt num" data-tkey="don"><thead><tr><th class="l">Goalie</th><th>Share</th><th>Periods</th><th>GP</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+function disciplineBlock(a) {
+  if (!a.n) return empty("No charted games in this filter.");
+  if (!a.nanPen && !a.oppPen) return empty("No penalties recorded in this filter.");
+  const tiles = [
+    ["Taken per game", per(a.nanPen, a.n), `${a.nanPen} penalties, ${a.nanPim} est. PIM`, "PEN/G"],
+    ["Drawn per game", per(a.oppPen, a.n), `${a.oppPen} penalties, ${a.oppPim} est. PIM`, "DRAWN/G"],
+    ["Net discipline", sign(a.netDisc), `drew ${a.oppPen}, took ${a.nanPen}`, "NET DISC"],
+    ["Put team shorthanded", pct(a.nanNonOff, a.nanPen, 0), `${a.nanNonOff} of ${a.nanPen} (opponents ${pct(a.oppNonOff, a.oppPen, 0)})`, "NON-OFF"]
+  ].map(x => `<div class="mini"><div class="kpi-lbl"><span class="tipmark" data-tip="${x[3]}">${x[0]}</span></div><div class="kpi-val">${x[1]}</div><div class="kpi-sub">${x[2]}</div></div>`).join("");
+  const legend = `<div class="legend"><span><i style="background:var(--nan)"></i>Nanaimo</span><span><i style="background:var(--opp)"></i>Opponents</span></div>`;
+  const kinds = [["Stick", "Stick fouls", "hook, slash, trip, hold, cross-check"], ["Physical", "Physical fouls", "body check, rough, head contact, boarding, interference"], ["Other", "Other", "too many men, or type not written"]];
+  const mix = kinds.map(([k, l, s]) => { const n = a.nanPen ? a.kind[k] / a.nanPen * 100 : 0, o = a.oppPen ? a.oppKind[k] / a.oppPen * 100 : 0;
+    return `<div class="bar-row" style="--valw:92px;" data-tip="${l}: Nanaimo ${a.kind[k]} of ${a.nanPen}, opponents ${a.oppKind[k]} of ${a.oppPen}"><div class="bar-lbl">${l}<small>${s}</small></div><div class="pair">${hb(n, "var(--nan)", false, "thin")}${hb(o, "var(--opp)", false, "thin")}</div><div class="bar-val" style="font-size:12.5px;line-height:1.25;">${n.toFixed(0)}% <span class="muted" style="font-weight:400;">vs</span> ${o.toFixed(0)}%</div></div>`; }).join("");
+  const items = Object.entries(a.inf).map(([k, v]) => ({ k: k === "Unspecified" ? "Type not written" : k, ...v })).sort((x, y) => (y.nan + y.opp) - (x.nan + x.opp) || x.k.localeCompare(y.k));
+  const split = (n, o, tip) => `<div class="split"${tip ? ` data-tip="${esc(tip)}"` : ""}>${n ? `<div style="flex:${n};background:var(--nan)"></div>` : ""}${o ? `<div style="flex:${o};background:var(--opp)"></div>` : ""}</div>`;
+  const rows = items.map(it => { const tot = it.nan + it.opp, sh = it.nan / tot * 100, np = a.nanPen ? it.nan / a.nanPen * 100 : NaN, op = a.oppPen ? it.opp / a.oppPen * 100 : NaN;
+    return `<tr>${td(esc(it.k), undefined, "col-name")}${td(`<b>${it.nan}</b>`, it.nan)}${td(split(it.nan, it.opp, `${it.k}: Nanaimo ${it.nan}, opponents ${it.opp}`), sh)}${td(`<b>${it.opp}</b>`, it.opp, "l")}${td(sh.toFixed(0) + "%", sh)}${td(Number.isFinite(np) ? np.toFixed(0) + "%" : "-", Number.isFinite(np) ? np : "")}${td(Number.isFinite(op) ? op.toFixed(0) + "%" : "-", Number.isFinite(op) ? op : "")}${td(it.kind, undefined, "l")}</tr>`; }).join("");
+  const tsh = a.nanPen / (a.nanPen + a.oppPen) * 100;
+  return `<div class="mini-grid">${tiles}</div>${legend}
+    <p class="sec-h">Penalty mix: share of each side's penalties</p><div class="bars" style="--lblw:150px;gap:14px;max-width:760px;margin-bottom:22px;">${mix}</div>
+    <p class="sec-h">Who takes more of each infraction</p>
+    <div class="tbl-wrap"><table class="dt num" data-tkey="disc"><thead><tr><th class="col-name">Infraction</th><th>NAN</th><th class="c balcol" data-l="Balance" data-tip="Green is Nanaimo's share of this infraction, blue is the opponents'. Sort to see where Nanaimo takes the larger share.">Nanaimo vs opponents</th><th class="l">OPP</th>${thh("NAN SHARE")}${thh("NAN %")}${thh("OPP %")}<th class="l">Type</th></tr></thead><tbody>${rows}</tbody>
+    <tfoot><tr><td class="col-name">All penalties</td><td>${a.nanPen}</td><td>${split(a.nanPen, a.oppPen)}</td><td class="l">${a.oppPen}</td><td>${tsh.toFixed(0)}%</td><td>100%</td><td>100%</td><td></td></tr></tfoot></table></div>`;
+}
+
+// ---------- rest and fatigue
+const REST_ROWS = [["rest", "2+ days since last game", g => g.rest.bucket === "rest"], ["b2b", "Played the day before", g => g.rest.bucket === "b2b"], ["same", "Second game of the day", g => g.rest.bucket === "same"]];
+const LOAD_ROWS = [["l12", "1st or 2nd game in 3 days", g => g.rest.in3 <= 2], ["l3", "3rd or later game in 3 days", g => g.rest.in3 >= 3]];
+function restBlock(played) {
+  if (!played.length) return empty("No games in this filter.");
+  const row = ([, label, fn], i) => { const list = played.filter(fn); if (!list.length) return ""; const x = agg(list), n = x.n;
+    return `<tr>${td(label, i, "col-name")}<td>${x.gp}</td>${td(recStr(x), recVal(x))}<td>${per(x.gf, x.gp)}</td><td>${per(x.ga, x.gp)}</td><td>${n}</td>${td(cellBar(n ? x.sfPct : NaN, "var(--nan)"), n ? x.sfPct : "")}${td(cellBar(n ? x.sf1 : NaN, "var(--nan)"), n ? x.sf1 : "")}${td(cellBar(n ? x.sf3 : NaN, "var(--nan)"), n ? x.sf3 : "")}<td>${n ? per(x.sa, n) : "-"}</td><td>${n ? num(x.svPct) + "%" : "-"}</td><td>${n ? per(x.nanPen, n) : "-"}</td></tr>`; };
+  const cols = 12, grp = t => `<tr class="grp"><td class="col-name">${t}</td><td colspan="${cols - 1}"></td></tr>`;
+  return `<div class="tbl-wrap"><table class="dt num" data-tkey="rest"><thead><tr><th class="col-name">Situation</th><th>GP</th><th>W-L-T</th>${thh("GF/G")}${thh("GA/G")}${thh("CHARTED")}${thh("SF%")}${thh("1ST SF%")}${thh("3RD SF%")}${thh("SA/G")}${thh("SV%")}${thh("PEN/G")}</tr></thead>
+    <tbody>${grp("Rest before the game")}${REST_ROWS.map(row).join("")}</tbody><tbody>${grp("Workload")}${LOAD_ROWS.map(row).join("")}</tbody></table></div>
+    <div class="note-bar footnote">Record and goals use every played game. Shot columns use charted games only. The dashed mark on each bar is 50%. A third-period share well below the first-period share points to the team fading late.</div>`;
+}
+function restText(g) {
+  const r = g.rest; if (!r || r.gap === null) return "";
+  const bits = [];
+  if (r.bucket === "same") bits.push(`second game of the day, starting ${r.hrs.toFixed(1).replace(".0", "")} hours after the first began`);
+  else if (r.bucket === "b2b") bits.push("played the day before");
+  if (r.in3 >= 3) bits.push(`game ${r.in3} in 3 days`);
+  return bits.join("; ");
+}
+
+// ---------- HOME
+function renderHome(d, a) {
+  const k = [
+    ["Record (W-L-T)", recStr(a), `${a.gp} GP${a.otl ? ", " + a.otl + " OT loss" : ""}`, null],
+    ["Goals", `${a.gf}-${a.ga}`, `${sign(a.gf - a.ga)} &bull; ${per(a.gf, a.gp)} for, ${per(a.ga, a.gp)} against per game`, null],
+    ["Shot share", a.n ? num(a.sfPct) + "%" : "-", a.n ? `${a.sf} for, ${a.sa} against` : "charted games", "SF%"],
+    ["PDO", a.n ? num(a.pdo) : "-", a.n ? `shooting ${num(a.shPct)}% + saves ${num(a.svPct)}%` : "charted games", "PDO"],
+    ["Power play", a.ppO ? num(a.ppPct) + "%" : "-", a.ppO ? `${a.ppG} for ${a.ppO} &bull; net ${num(a.netPp)}%` : "charted games", "PP%"],
+    ["Penalty kill", a.pkO ? num(a.pkPct) + "%" : "-", a.pkO ? `killed ${a.pkK} of ${a.pkO}` : "charted games", "PK%"],
+    ["Faceoffs", a.foGP ? num(a.foPct) + "%" : "-", a.foGP ? `${a.foN} won, ${a.foO} lost in ${a.foGP} GP` : "tracked from Dec 4", "FO%"],
+    ["Net discipline", a.n ? sign(a.netDisc) : "-", a.n ? `drew ${a.oppPen}, took ${a.nanPen}` : "charted games", "NET DISC"]
+  ];
+  $("home-kpis").innerHTML = k.map(x => `<div class="kpi-card"><div class="kpi-lbl">${x[3] ? `<span class="tipmark" data-tip="${x[3]}">${x[0]}</span>` : x[0]}</div><div class="kpi-val">${x[1]}</div><div class="kpi-sub">${x[2]}</div></div>`).join("");
+
+  const sk = skaterRows(d.paper);
+  $("home-leaders-meta").textContent = `${a.n} charted game${a.n === 1 ? "" : "s"}`;
+  if (!a.n) $("home-leaders").innerHTML = `<div style="grid-column:1/-1">${empty("No charted games in this filter.")}</div>`;
+  else {
+    const topG = [...sk.rows].sort((x, y) => y.goals - x.goals || x.jersey - y.jersey)[0];
+    const topC = [...sk.rows].sort((x, y) => y.cons - x.cons || y.goals - x.goals)[0];
+    const gs = Object.values(a.goalies).filter(q => q.sa > 0).sort((x, y) => y.svPct - x.svPct)[0];
+    $("home-leaders").innerHTML = leaderCell("Goals", topG, topG.goals) + leaderCell("Scoring consistency", topC, topC.cons.toFixed(0) + "%") + (gs ? leaderCell("Save percentage", gs, sv3(gs.sv, gs.sa), true) : "");
+  }
+  $("home-trends").innerHTML = !a.n ? empty("No charted games in this filter.") : `<table class="kv"><thead><tr><th class="l">Metric</th><th class="r">Nanaimo</th><th class="r">Opponents</th></tr></thead><tbody>
+    <tr><td><b>Shots</b></td><td class="r mono"><b>${per(a.sf, a.n)}</b></td><td class="r mono">${per(a.sa, a.n)}</td></tr>
+    <tr class="sub-row"><td>1st / 2nd / 3rd</td><td class="r mono">${per(a.per.p1[0], a.n)} / ${per(a.per.p2[0], a.n)} / ${per(a.per.p3[0], a.n)}</td><td class="r mono">${per(a.per.p1[1], a.n)} / ${per(a.per.p2[1], a.n)} / ${per(a.per.p3[1], a.n)}</td></tr>
+    <tr><td><b>Goals</b></td><td class="r mono"><b>${per(a.gfA, a.n)}</b></td><td class="r mono">${per(a.gaA, a.n)}</td></tr>
+    <tr><td><b><span class="tipmark" data-tip="Sh%">Shooting %</span></b></td><td class="r mono">${num(a.shPct)}%</td><td class="r mono">${num(100 - a.svPct)}%</td></tr>
+    <tr><td><b>Power play chances</b></td><td class="r mono">${per(a.ppO, a.n)}</td><td class="r mono">${per(a.pkO, a.n)}</td></tr>
+    <tr><td><b>Faceoff win %</b></td><td class="r mono">${a.foGP ? num(a.foPct) + "%" : "-"}</td><td class="r mono">${a.foGP ? num(100 - a.foPct) + "%" : "-"}</td></tr>
+    <tr><td><b>Penalties</b></td><td class="r mono">${per(a.nanPen, a.n)}</td><td class="r mono">${per(a.oppPen, a.n)}</td></tr>
+    <tr><td><b>Shorthanded goals</b></td><td class="r mono">${a.shgf}</td><td class="r mono">${a.shga}${a.shUn ? ` <span class="muted">(+${a.shUn} side not noted)</span>` : ""}</td></tr>
+    <tr><td><b><span class="tipmark" data-tip="ST IDX">Special teams index</span></b></td><td class="r mono" colspan="2">${a.ppO && a.pkO ? num(a.stIdx) : "-"}</td></tr>
+    <tr><td><b>Record when outshooting</b></td><td class="r mono" colspan="2">${triStr(a.out)} <span class="muted">in ${a.out[0] + a.out[1] + a.out[2]} GP</span></td></tr>
+    <tr><td><b>Record when outshot</b></td><td class="r mono" colspan="2">${triStr(a.outBy)} <span class="muted">in ${a.outBy[0] + a.outBy[1] + a.outBy[2]} GP</span></td></tr>
+  </tbody></table>`;
+
+  const rec = [...d.upcoming.slice(0, 3), ...[...d.played].reverse().slice(0, 6)];
+  $("home-recent").innerHTML = rec.length ? `<table class="dt" data-tkey="rec"><thead><tr><th>Date</th><th>Opponent</th><th class="c">Result</th><th class="c">Shots</th></tr></thead><tbody>${rec.map(g => `<tr class="click-row" data-game="${g.id}">${dateCell(g)}${td(oppCell(g, 26), oppName(g.opp))}${td(resBadge(g), resVal(g), "c")}${td(g.paper ? g.paper.shots.nan.total + "-" + g.paper.shots.opp.total : "-", g.paper ? g.paper.shots.nan.total - g.paper.shots.opp.total : "", "c mono")}</tr>`).join("")}</tbody></table>` : empty("No games in this filter.");
+
+  $("home-sf-games").innerHTML = sfGameChart(d.paper);
+  $("home-per-meta").textContent = `${a.n} charted game${a.n === 1 ? "" : "s"}`;
+  $("home-period").innerHTML = periodChart(a);
+  $("home-donut").innerHTML = donut(a);
+  $("home-rest").innerHTML = restBlock(d.played);
+  $("home-discipline").innerHTML = disciplineBlock(a);
+}
+
+// ---------- STATS
+function renderStats(d, a) {
+  const body = $("stats-body");
+  if (STATE.sub === "SKATING") {
+    const { rows, teamGoals, n } = skaterRows(d.paper);
+    if (!n) { body.innerHTML = `<div class="card">${empty("No charted games in this filter. Skater stats come from the clipboard sheets.")}</div>`; return; }
+    const top = (f, tie) => [...rows].sort((x, y) => f(y) - f(x) || (tie ? tie(y) - tie(x) : 0) || x.jersey - y.jersey)[0];
+    const tg = top(r => r.goals), tc = top(r => r.cons, r => r.goals), tp = top(r => r.pim);
+    const heads = ["#", "POS", "GP", "G", "A", "PTS", "G/GP", "%TM G", "CONS", "MG", "3+G", "PEN", "NON-OFF", "OFF", "PIM", "PIM/G", "G:PEN", "STK", "PHY"];
+    const tr = r => `<tr class="click-row" data-player="${r.jersey}">${td(esc(r.short), r.name.split(" ").slice(-1)[0], "col-name")}<td>${r.jersey}</td><td>${r.pos}</td><td>${r.gp}</td><td>${r.goals}</td>${td("-", "", "muted")}<td>${r.pts}</td><td>${r.gpg.toFixed(2)}</td><td>${r.pctG.toFixed(1)}%</td><td>${r.cons.toFixed(0)}%</td><td>${r.mg}</td><td>${r.ht}</td><td>${r.pens}</td><td>${r.nonOff}</td><td>${r.off}</td><td>${r.pim}</td><td>${r.pimPg.toFixed(2)}</td>${td(r.pens ? r.gPen.toFixed(2) : (r.goals ? "no pen" : "-"), r.pens ? r.gPen : (r.goals ? 999 : ""))}<td>${r.stick}</td><td>${r.phys}</td></tr>`;
+    const tot = k => rows.reduce((x, r) => x + r[k], 0);
+    body.innerHTML = `<div class="card"><div class="card-hdr"><span class="card-title">Skating Leaders</span><span class="card-meta">Tap a leader for the game log</span></div><div class="leaders-strip">${leaderCell("Goals", tg, tg.goals)}${leaderCell("Scoring consistency", tc, tc.cons.toFixed(0) + "%")}${leaderCell("Est. penalty minutes", tp, tp.pim)}</div></div>
+      <div class="card"><div class="card-hdr"><span class="card-title">Skater Stats</span><span class="card-meta">${n} charted games &bull; tap a header to sort</span></div>
+      <div class="tbl-wrap"><table class="dt num" data-tkey="sk"><thead><tr><th class="col-name">Name</th>${heads.map(h => thh(h)).join("")}</tr></thead><tbody>${rows.map(tr).join("")}</tbody>
+      <tfoot><tr><td class="col-name">Team</td><td></td><td></td><td>${n}</td><td>${teamGoals}</td><td class="muted">-</td><td>${teamGoals}</td><td>${per(teamGoals, n, 2)}</td><td>100%</td><td></td><td>${tot("mg")}</td><td>${tot("ht")}</td><td>${tot("pens")}</td><td>${tot("nonOff")}</td><td>${tot("off")}</td><td>${tot("pim")}</td><td>${per(tot("pim"), n, 2)}</td><td>${per(teamGoals, tot("pens"), 2)}</td><td>${tot("stick")}</td><td>${tot("phys")}</td></tr></tfoot></table></div>
+      <div class="note-bar footnote">GP is charted games: the clipboard does not record who dressed, so rostered skaters share the same GP and #12 (affiliate) shows the games he appears in. Assists are not on the sheets. PIM is estimated at 2 minutes per minor.</div></div>`;
+  } else if (STATE.sub === "GOALTENDING") {
+    const gr = Object.values(a.goalies);
+    if (!a.n) { body.innerHTML = `<div class="card">${empty("No charted games in this filter. Goalie stats come from the clipboard sheets.")}</div>`; return; }
+    const act = gr.filter(q => q.gp);
+    const bySv = [...act].sort((x, y) => y.svPct - x.svPct)[0], bySaves = [...act].sort((x, y) => y.sv - x.sv)[0], byLoad = [...act].sort((x, y) => y.sa45 - x.sa45)[0];
+    const heads = ["GP", "GS", "REL", "W", "L", "PER", "TOI", "TOI/G", "SA", "SV", "GA", "SV%", "GAA 45", "GAA 60", "SA/45", "MIN/GA", "SO"];
+    const tr = q => `<tr class="click-row" data-player="${q.jersey}">${td(`${esc(q.short)} <span class="muted" style="font-weight:400;">#${q.jersey}</span>`, q.name.split(" ").slice(-1)[0], "col-name")}<td>${q.gp}</td><td>${q.gs}</td><td>${q.rel}</td><td>${q.w}</td><td>${q.l}</td><td>${q.per}</td>${td(mmss(q.toi), q.toi)}${td(q.gp ? mmss(q.toiPerG) : "-", q.gp ? q.toiPerG : "")}<td>${q.sa}</td><td>${q.sv}</td><td>${q.ga}</td>${td(sv3(q.sv, q.sa), q.sa ? q.svPct : "")}<td>${q.toi ? q.gaa45.toFixed(2) : "-"}</td><td>${q.toi ? q.gaa60.toFixed(2) : "-"}</td><td>${q.toi ? q.sa45.toFixed(1) : "-"}</td>${td(q.ga ? q.minPerGa.toFixed(1) : (q.toi ? "no GA" : "-"), q.ga ? q.minPerGa : (q.toi ? 9999 : ""))}<td>${q.so}</td></tr>`;
+    const T = k => gr.reduce((x, q) => x + q[k], 0), tToi = T("toi"), tSa = T("sa"), tGa = T("ga");
+    body.innerHTML = `<div class="card"><div class="card-hdr"><span class="card-title">Goaltending Leaders</span><span class="card-meta">Tap a leader for the game log</span></div><div class="leaders-strip">${leaderCell("Save percentage", bySv, sv3(bySv.sv, bySv.sa), true)}${leaderCell("Saves", bySaves, bySaves.sv, true)}${leaderCell("Shots faced per 45 min", byLoad, byLoad.sa45.toFixed(1), true)}</div></div>
+      <div class="card"><div class="card-hdr"><span class="card-title">Goalie Crease Share</span><span class="card-meta">Share of periods played</span></div><div class="card-body">${donut(a)}</div></div>
+      <div class="card"><div class="card-hdr"><span class="card-title">Goalie Stats</span><span class="card-meta">${a.n} charted games &bull; tap a header to sort</span></div>
+      <div class="tbl-wrap"><table class="dt num" data-tkey="gk"><thead><tr><th class="col-name">Name</th>${heads.map(h => thh(h)).join("")}</tr></thead><tbody>${gr.map(tr).join("")}</tbody>
+      <tfoot><tr><td class="col-name">Team</td><td>${a.n}</td><td>${T("gs")}</td><td>${T("rel")}</td><td>${T("w")}</td><td>${T("l")}</td><td>${T("per")}</td><td>${mmss(tToi)}</td><td>${mmss(a.n ? tToi / a.n : NaN)}</td><td>${tSa}</td><td>${tSa - tGa}</td><td>${tGa}</td><td>${sv3(tSa - tGa, tSa)}</td><td>${tToi ? (tGa / tToi * 45).toFixed(2) : "-"}</td><td>${tToi ? (tGa / tToi * 60).toFixed(2) : "-"}</td><td>${tToi ? (tSa / tToi * 45).toFixed(1) : "-"}</td><td>${tGa ? (tToi / tGa).toFixed(1) : "-"}</td><td>${T("so")}</td></tr></tfoot></table></div>
+      <div class="note-bar footnote">TOI is estimated at ${PM}:00 per period and ${OTM}:00 per overtime. W and L follow the goalie of record.</div></div>`;
+  } else {
+    const heads = ["GP", "W-L-T", "GF", "GA", "DIFF", "GF/G", "GA/G", "CHARTED", "SF/G", "SA/G", "SF%", "Sh%", "SV%", "PDO", "PP", "PP%", "Net PP%", "PK", "PK%", "ST IDX", "FO%", "PEN/G", "PIM/G", "DRAWN/G", "NET DISC"];
+    const row = (label, list, i) => {
+      if (!list.length) return "";
+      const x = agg(list), n = x.n, c = (v, ok = true, sv) => ok ? td(v, sv) : td("-", "");
+      return `<tr>${td(label, i, "col-name")}<td>${x.gp}</td>${td(recStr(x), recVal(x))}<td>${x.gf}</td><td>${x.ga}</td>${td(sign(x.gf - x.ga), x.gf - x.ga, x.gf - x.ga >= 0 ? "pos" : "neg")}<td>${per(x.gf, x.gp)}</td><td>${per(x.ga, x.gp)}</td>
+        <td>${n}</td>${c(per(x.sf, n), n)}${c(per(x.sa, n), n)}${c(num(x.sfPct) + "%", n)}${c(num(x.shPct) + "%", n)}${c(num(x.svPct) + "%", n)}${c(num(x.pdo), n)}
+        ${c(x.ppG + "/" + x.ppO, n, x.ppG)}${c(num(x.ppPct) + "%", x.ppO)}${c(num(x.netPp) + "%", x.ppO)}${c(x.pkK + "/" + x.pkO, n, x.pkK)}${c(num(x.pkPct) + "%", x.pkO)}${c(num(x.stIdx), x.ppO && x.pkO)}${c(num(x.foPct) + "%", x.foGP)}
+        ${c(per(x.nanPen, n), n)}${c(per(x.nanPim, n), n)}${c(per(x.oppPen, n), n)}${n ? td(sign(x.netDisc), x.netDisc, x.netDisc >= 0 ? "pos" : "neg") : td("-", "")}</tr>`;
+    };
+    const grp = t => `<tr class="grp"><td class="col-name">${t}</td><td colspan="${heads.length}"></td></tr>`;
+    const body1 = (t, rowsHtml) => rowsHtml ? `<tbody>${grp(t)}${rowsHtml}</tbody>` : "";
+    const P = d.played, pp = d.paper;
+    const shotRel = k => pp.filter(g => { const n = g.paper.shots.nan.total, o = g.paper.shots.opp.total; return k === "out" ? n > o : k === "by" ? n < o : n === o; });
+    const st = M.standings && Object.entries(M.standings).find(([k, v]) => Array.isArray(v) && v.length && Array.isArray(v[0]) && v.some(r => /nanaimo/i.test(r[0])) && /^\d+$/.test(k));
+    body.innerHTML = `<div class="card"><div class="card-hdr"><span class="card-title">Team &amp; Special Teams Splits</span><span class="card-meta">${P.length} played &bull; ${pp.length} charted &bull; tap a header to sort within each group</span></div>
+      <div class="tbl-wrap"><table class="dt num" data-tkey="spl"><thead><tr><th class="col-name">Split</th>${heads.map(h => thh(h)).join("")}</tr></thead>
+      <tbody>${row("All games in filter", P, 0)}</tbody>
+      ${body1("By schedule block", CATS.map((c, i) => row(M.category_labels[c] || c, P.filter(g => g.category === c), i)).join(""))}
+      ${body1("By venue", ["Home", "Away", "Neutral"].map((s, i) => row(s === "Neutral" ? "Neutral site" : s, P.filter(g => g.site === s), i)).join(""))}
+      ${body1("By rest", [...REST_ROWS, ...LOAD_ROWS].map(([, l, fn], i) => row(l, P.filter(fn), i)).join(""))}
+      ${body1("By shot control (charted games)", row("Outshooting opponent", shotRel("out"), 0) + row("Outshot by opponent", shotRel("by"), 1) + row("Shots even", shotRel("even"), 2))}
+      ${body1("By result", row("Wins", P.filter(g => g.score.result === "W"), 0) + row("Losses", P.filter(g => g.score.result === "L"), 1) + row("Ties", P.filter(g => g.score.result === "T"), 2))}
+      </table></div>
+      <div class="note-bar footnote">Record and goals use every played game in the row. Columns from CHARTED onward use only games with a clipboard sheet.</div></div>
+      <div class="card"><div class="card-hdr"><span class="card-title">Rest &amp; Fatigue</span><span class="card-meta">How results change with less rest</span></div>${restBlock(P)}</div>
+      <div class="grid-2"><div class="card"><div class="card-hdr"><span class="card-title">Shot Share by Period</span><span class="card-meta">${a.n} charted games</span></div><div class="card-body">${periodChart(a)}</div></div>
+      <div class="card"><div class="card-hdr"><span class="card-title">VIAHA Div 1 Standings</span><span class="card-meta">Spordle, ${esc(M.meta.spordle_pulled_at ? fmtDate(M.meta.spordle_pulled_at) : "")}</span></div>
+        ${st ? `<div class="tbl-wrap"><table class="dt num" data-tkey="std"><thead><tr><th class="l">Team</th><th>GP</th><th>W</th><th>L</th><th>T</th><th>PTS</th></tr></thead><tbody>${st[1].map(r => `<tr${/nanaimo/i.test(r[0]) ? ' style="font-weight:700;"' : ""}>${td(esc(r[0]), undefined, "l")}${r.slice(1).map(v => `<td>${v ?? "-"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : empty("No standings in the Spordle data.")}
+      </div></div>
+      <div class="card"><div class="card-hdr"><span class="card-title">Discipline: Nanaimo vs Opponents</span><span class="card-meta">Charted games</span></div><div class="card-body">${disciplineBlock(a)}</div></div>`;
+  }
+}
+
+// ---------- SCHEDULE
+const mapsUrl = g => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(g.venue.name + ", " + (g.venue.address || g.venue.city || ""));
+function schedTable(list, upcoming, key) {
+  if (!list.length) return empty("No games in this filter.");
+  const arena = g => td(`${esc(g.venue.name)}<br><span class="muted" style="font-size:12px;">${esc(g.venue.city)}</span>`, g.venue.name, "l");
+  const head = upcoming ? '<th>Date</th><th>Opponent</th><th>Arena</th><th class="c">Venue</th><th class="c">Rest</th>'
+    : '<th>Date</th><th>Opponent</th><th class="c">Result</th><th class="c">Shots</th><th class="c">PP</th><th class="c">PK</th><th>Arena</th><th class="c">Video</th>';
+  const restBadge = g => g.rest.bucket === "same" ? "2nd of day" : g.rest.bucket === "b2b" ? "Back to back" : "-";
+  return `<div class="tbl-wrap"><table class="dt" data-tkey="${key}"><thead><tr>${head}</tr></thead><tbody>${list.map(g => {
+    const p = g.paper;
+    if (upcoming) return `<tr class="click-row" data-game="${g.id}">${dateCell(g)}${td(oppCell(g), oppName(g.opp))}${arena(g)}${td(`<span class="badge b-gray">${g.site}</span>`, g.site, "c")}${td(restBadge(g) === "-" ? '<span class="muted">-</span>' : `<span class="badge b-warn">${restBadge(g)}</span>`, g.rest.bucket === "rest" ? "" : g.rest.bucket, "c")}</tr>`;
+    return `<tr class="click-row" data-game="${g.id}">${dateCell(g)}${td(oppCell(g), oppName(g.opp))}${td(resBadge(g), resVal(g), "c")}
+      ${td(p ? p.shots.nan.total + "-" + p.shots.opp.total : "-", p ? p.shots.nan.total - p.shots.opp.total : "", "c mono")}${td(p ? p.pp.g + "/" + p.pp.opp : "-", p && p.pp.opp ? p.pp.g / p.pp.opp : "", "c mono")}${td(p ? p.pk.kills + "/" + p.pk.opp : "-", p && p.pk.opp ? p.pk.kills / p.pk.opp : "", "c mono")}${arena(g)}
+      ${td(g.video ? '<span class="badge b-blue">&#9654; Watch</span>' : '<span class="muted">-</span>', g.video ? 1 : "", "c")}</tr>`;
+  }).join("")}</tbody></table></div>`;
+}
+function renderSchedule(d) {
+  $("schedule-body").innerHTML = `<div class="card"><div class="card-hdr"><span class="card-title">Upcoming</span><span class="card-meta">${d.upcoming.length} games</span></div>${schedTable(d.upcoming, true, "su")}</div>
+    <div class="card"><div class="card-hdr"><span class="card-title">Results</span><span class="card-meta">${d.played.length} played &bull; tap a game for Gamecast</span></div>${schedTable([...d.played].reverse(), false, "sr")}</div>`;
+}
+
+// ---------- ROSTER
+function renderRoster(d, a) {
+  const sk = skaterRows(d.paper).rows, last = n => n.split(" ").slice(-1)[0];
+  const g = ROSTER.filter(r => r.pos === "G").map(r => { const q = a.goalies[r.jersey]; return `<tr class="click-row" data-player="${r.jersey}">${td(`<div style="display:flex;align-items:center;gap:10px;"><div class="jersey-avatar goalie sm">#${r.jersey}</div><b>${esc(r.name)}</b></div>`, last(r.name))}${td(r.jersey, r.jersey, "c mono")}${td('<span class="badge b-win">G</span>', "G", "c")}${td(q.gp, q.gp, "c mono")}${td(q.per, q.per, "c mono")}${td(mmss(q.toi), q.toi, "c mono")}${td(`<b>${sv3(q.sv, q.sa)}</b>`, q.sa ? q.svPct : "", "c mono")}${td(q.toi ? q.gaa45.toFixed(2) : "-", q.toi ? q.gaa45 : "", "c mono")}</tr>`; }).join("");
+  const s = ROSTER.filter(r => r.pos !== "G").map(r => { const x = sk.find(y => y.jersey === r.jersey); return `<tr class="click-row" data-player="${r.jersey}">${td(`<div style="display:flex;align-items:center;gap:10px;"><div class="jersey-avatar sm">#${r.jersey}</div><b>${esc(r.name)}</b></div>`, last(r.name))}${td(r.jersey, r.jersey, "c mono")}${td(`<span class="badge b-gray">${r.pos}</span>`, r.pos, "c")}${td(x.gp, x.gp, "c mono")}${td(`<b>${x.goals}</b>`, x.goals, "c mono")}${td(x.cons.toFixed(0) + "%", x.cons, "c mono")}${td(x.pens, x.pens, "c mono")}${td(x.pim, x.pim, "c mono")}</tr>`; }).join("");
+  const aff = (M.affiliates || []).map(x => `<tr>${td(`<b>${esc(x.name)}</b>`, last(x.name))}${td(`<span class="badge b-gray">${x.pos}</span>`, x.pos, "c")}</tr>`).join("");
+  $("roster-body").innerHTML = `<div class="card"><div class="card-hdr"><span class="card-title">Goaltenders</span><span class="card-meta">Tap a player for the game log</span></div><div class="tbl-wrap"><table class="dt" data-tkey="rg"><thead><tr><th>Name</th><th class="c">#</th><th class="c">Pos</th><th class="c">GP</th><th class="c">Periods</th><th class="c">Est. TOI</th><th class="c">SV%</th><th class="c">GAA 45</th></tr></thead><tbody>${g}</tbody></table></div></div>
+    <div class="card"><div class="card-hdr"><span class="card-title">Skaters</span><span class="card-meta">Positions from the Spordle roster</span></div><div class="tbl-wrap"><table class="dt" data-tkey="rs"><thead><tr><th>Name</th><th class="c">#</th><th class="c">Pos</th><th class="c">Charted GP</th><th class="c">G</th><th class="c">Consistency</th><th class="c">PEN</th><th class="c">Est. PIM</th></tr></thead><tbody>${s}</tbody></table></div></div>
+    <div class="card"><div class="card-hdr"><span class="card-title">Affiliate Players</span><span class="card-meta">#12 is one of these; which one is not confirmed</span></div><div class="tbl-wrap"><table class="dt" data-tkey="ra"><thead><tr><th>Name</th><th class="c">Pos</th></tr></thead><tbody>${aff || `<tr><td colspan="2" class="muted">None listed.</td></tr>`}</tbody></table></div></div>`;
+}
+
+// ---------- FILM
+function embedHtml(v) {
+  if (!v || !v.embed) return "";
+  if (v.kind === "youtube") return `<div class="film-iframe-wrap"><iframe src="https://www.youtube.com/embed/${v.id}" allowfullscreen loading="lazy" title="Game video"></iframe></div>`;
+  if (v.kind === "facebook") return `<div class="film-iframe-wrap"><iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(v.url)}&show_text=false&t=0" allowfullscreen loading="lazy" title="Game video"></iframe></div>`;
+  return "";
+}
+const watchLabel = v => v.kind === "facebook" ? "Watch on Facebook" : v.kind === "youtube" ? "Watch on YouTube" : "Watch video";
+function thumb(g) {
+  const v = g.video, s = g.score;
+  const shot = v && v.kind === "youtube" ? `<img class="shot" loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" onerror="this.remove()">` : "";
+  return `<div class="thumb ${v ? "" : "none"} ${shot ? "has-shot" : ""}">${logo("NAN", 46)}<span class="vs">${s.gf}-${s.ga}</span>${logo(g.opp, 46)}${shot}${v ? '<span class="play"></span>' : ""}<span class="tag">${v ? (v.kind === "facebook" ? "Facebook" : v.kind === "youtube" ? "YouTube" : "Video") : "No video yet"}</span></div>`;
+}
+function renderFilm(d) {
+  const list = [...d.played].reverse(), linked = list.filter(g => g.video).length, hub = TEAM.team_facebook_url;
+  $("film-body").innerHTML = `<div class="help"><b>${linked} of ${list.length} games have a video.</b> To add one, open <code>videos.csv</code> (in the same folder as this page), paste the link in the <code>video_url</code> column on that game's row, save, and upload the file again. YouTube links play right here. Facebook links open in Facebook; put <code>yes</code> in the <code>embed</code> column only if the video is public, and it will play here too.${hub ? ` <a class="btn fb" style="margin-left:6px;" href="${esc(hub)}" target="_blank" rel="noopener">Team video page</a>` : ""}</div>
+    <div class="film-grid">${list.map(g => `<div class="film-card" data-film="${g.id}">${thumb(g)}<div class="film-body"><div style="min-width:0;"><b>${g.designation === "Home" ? "vs" : "at"} ${esc(oppShort(g.opp))}</b><div class="opp-sub">${fmtDate(g.date, true)} &bull; ${esc(g.category)}</div></div>${resBadge(g)}</div></div>`).join("") || empty("No games in this filter.")}</div>`;
+}
+
+// ---------- insights
+function insights(g) {
+  const out = [], s = g.score, p = g.paper;
+  if (!s) return out;
+  const rt = restText(g);
+  if (!p) {
+    const m = Math.abs(s.gf - s.ga);
+    out.push(s.result === "T" ? `Finished level at ${s.gf}-${s.ga}.` : `${s.result === "W" ? "Won" : "Lost"} by ${m} goal${m === 1 ? "" : "s"}${s.decided !== "REG" ? " in " + (s.decided === "OT" ? "overtime" : "a shootout") : ""}; ${s.gf + s.ga} total goals.`);
+    if (rt) out.push("Rest: " + rt + ".");
+    const sp = g.spordle;
+    if (sp && sp.nan_pens != null) out.push(`Spordle scoresheet: Nanaimo ${sp.nan_pens} penalt${sp.nan_pens === 1 ? "y" : "ies"} (${sp.nan_pim} PIM), opponent ${sp.opp_pens} (${sp.opp_pim} PIM). Net discipline ${sign(sp.opp_pens - sp.nan_pens)}.`);
+    out.push("No clipboard sheet for this game, so shots, special teams, faceoffs and goalie detail are not available.");
+    return out;
+  }
+  const ns = p.shots.nan, os = p.shots.opp, share = ns.total / (ns.total + os.total) * 100;
+  const pers = [["1st", "p1"], ["2nd", "p2"], ["3rd", "p3"]].map(([l, k]) => ({ l, d: ns[k] - os[k], f: ns[k], a: os[k] }));
+  const best = [...pers].sort((x, y) => y.d - x.d)[0], worst = [...pers].sort((x, y) => x.d - y.d)[0];
+  let t = `Shot share ${share.toFixed(1)}% (${ns.total} for, ${os.total} against).`;
+  if (best.d !== worst.d) t += ` Best period: ${best.l} at ${best.f}-${best.a} (${signE(best.d)}). Worst: ${worst.l} at ${worst.f}-${worst.a} (${signE(worst.d)}).`;
+  out.push(t);
+  if (rt) { const s1 = ns.p1 + os.p1 ? ns.p1 / (ns.p1 + os.p1) * 100 : null, s3 = ns.p3 + os.p3 ? ns.p3 / (ns.p3 + os.p3) * 100 : null;
+    out.push(`Rest: ${rt}.` + (s1 !== null && s3 !== null ? ` Shot share went from ${s1.toFixed(0)}% in the 1st to ${s3.toFixed(0)}% in the 3rd.` : "")); }
+  let st = `Special teams: ${p.pp.g} for ${p.pp.opp} on the power play, killed ${p.pk.kills} of ${p.pk.opp} penalties.`;
+  if (p.pk.opp_ppg && s.ga) st += ` ${p.pk.opp_ppg} of ${s.ga} goals against came on the opponent power play.`;
+  if (p.pp.g && p.goals_actual) st += ` ${p.pp.g} of ${p.goals_actual} goals for came on the power play.`;
+  if (p.shga) st += ` Allowed ${p.shga} shorthanded goal${p.shga === 1 ? "" : "s"} while on the power play.`;
+  const drew = p.opp_pens.length, took = p.nan_pens.length;
+  st += ` Penalties: drew ${drew}, took ${took} (${drew === took ? "even" : sign(drew - took)}).`;
+  out.push(st);
+  p.goalies.forEach(gl => {
+    if (gl.ga == null) return;
+    const mn = gl.periods * PM + (gl.ot_periods || 0) * OTM, pl = player(gl.jersey);
+    out.push(`#${gl.jersey} ${pl.short}: ${gl.sv} saves on ${gl.sa} shots (${sv3(gl.sv, gl.sa)}) in ${gl.periods} period${gl.periods === 1 ? "" : "s"}${gl.ot_periods ? " plus OT" : ""}, a pace of ${(gl.sa / mn * 45).toFixed(1)} shots per 45 minutes.`);
+  });
+  if (p.faceoffs) { const f = p.faceoffs; out.push(`Faceoffs: won ${f.nan} of ${f.nan + f.opp} (${(f.nan / (f.nan + f.opp) * 100).toFixed(1)}%), ${sign(f.nan - f.opp)} on the opponent.`); }
+  else {
+    const c = {}; p.goals.forEach(j => c[j] = (c[j] || 0) + 1);
+    const multi = Object.entries(c).filter(([, n]) => n >= 2).map(([j, n]) => `#${j} ${player(+j).short} (${n})`);
+    out.push(`Finishing: ${p.goals_actual} goal${p.goals_actual === 1 ? "" : "s"} on ${ns.total} shots (${(p.goals_actual / ns.total * 100).toFixed(1)}%) from ${Object.keys(c).length} scorer${Object.keys(c).length === 1 ? "" : "s"}.${multi.length ? " Multi-goal: " + multi.join(", ") + "." : ""}`);
+  }
+  return out.slice(0, 5);
+}
+
+// ---------- modals
+function openGame(id) {
+  const g = GAMES.find(x => x.id === id); if (!g) return;
+  const s = g.score, p = g.paper, v = g.video;
+  $("modal-title").textContent = `${fmtDate(g.date, true)}, ${fmtTime(g.time)}`;
+  const mid = g.status === "Final" ? `<span class="badge ${s.result === "W" ? "b-win" : s.result === "L" ? "b-loss" : "b-warn"}">${s.result === "W" ? "Win" : s.result === "L" ? "Loss" : "Tie"}${s.decided === "REG" ? "" : " (" + s.decided + ")"}</span>` : `<span class="badge b-blue">${g.status}</span>`;
+  let h = `<div class="gc-hero"><div>${logo("NAN", 48)}<div class="gc-team" style="color:var(--brand);">Nanaimo</div><div class="gc-score">${s ? s.gf : "-"}</div></div>
+    <div class="gc-mid">${mid}<div style="margin-top:6px;">${esc(catLabel(g))}</div><div>${g.site === "Neutral" ? "Neutral site" : g.site}${g.game_no ? " &bull; " + esc(g.game_no) : ""}</div></div>
+    <div>${logo(g.opp, 48)}<div class="gc-team">${esc(oppShort(g.opp))}</div><div class="gc-score">${s ? s.ga : "-"}</div></div></div>`;
+  h += `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;"><div style="font-size:13px;min-width:0;"><b>${esc(g.venue.name)}</b><div class="muted" style="font-size:12px;">${esc(g.venue.address || g.venue.city)}</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><a class="btn ghost" href="${esc(mapsUrl(g))}" target="_blank" rel="noopener">Map</a>${v ? `<a class="btn ${v.kind === "facebook" ? "fb" : ""}" href="${esc(v.url)}" target="_blank" rel="noopener">&#9654; ${watchLabel(v)}</a>` : ""}</div></div>`;
+  if (v && v.embed) h += `<div style="margin-bottom:16px;">${embedHtml(v)}</div>`;
+  const ins = insights(g);
+  if (ins.length) h += `<div class="sec-title">Coach insights</div><ul class="insights">${ins.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  if (g.status !== "Final") { const rt = restText(g); h += `<ul class="insights"><li>${esc(oppName(g.opp))}. ${esc(g.schedule)}.${rt ? " Rest: " + esc(rt) + "." : ""}</li></ul>`; }
+  if (p) {
+    const ns = p.shots.nan, os = p.shots.opp, ot = ns.ot || os.ot, f = p.faceoffs, pg = p.period_goals;
+    h += `<div class="sec-title">Team stats</div><table class="kv" style="margin-bottom:16px;"><thead><tr><th class="l">Metric</th><th class="r">NAN</th><th class="r">${esc(g.opp)}</th></tr></thead><tbody>
+      <tr><td><b>Shots</b></td><td class="r mono"><b>${ns.total}</b></td><td class="r mono"><b>${os.total}</b></td></tr>
+      <tr class="sub-row"><td>1st / 2nd / 3rd${ot ? " / OT" : ""}</td><td class="r mono">${ns.p1} / ${ns.p2} / ${ns.p3}${ot ? " / " + ns.ot : ""}</td><td class="r mono">${os.p1} / ${os.p2} / ${os.p3}${ot ? " / " + os.ot : ""}</td></tr>
+      ${pg ? `<tr><td><b>Goals by period</b></td><td class="r mono">${pg.nan.join(" / ")}</td><td class="r mono">${pg.opp.join(" / ")}</td></tr>` : ""}
+      <tr><td><b>Shooting %</b></td><td class="r mono">${pct(p.goals_actual, ns.total)}</td><td class="r mono">${pct(p.goalies.reduce((x, q) => x + (q.ga || 0), 0), os.total)}</td></tr>
+      ${f ? `<tr><td><b>Faceoffs won</b></td><td class="r mono">${f.nan}</td><td class="r mono">${f.opp}</td></tr><tr class="sub-row"><td>Win %</td><td class="r mono">${pct(f.nan, f.nan + f.opp)}</td><td class="r mono">${pct(f.opp, f.nan + f.opp)}</td></tr>${f.nan_by_period ? `<tr class="sub-row"><td>By period</td><td class="r mono">${f.nan_by_period.join(" / ")}</td><td class="r mono">${f.opp_by_period.join(" / ")}</td></tr>` : ""}` : ""}
+      <tr><td><b>Power play</b></td><td class="r mono">${p.pp.g}/${p.pp.opp}</td><td class="r mono">${p.pk.opp_ppg}/${p.pk.opp}</td></tr>
+      ${p.pp.shots_for || p.pk.shots_against ? `<tr class="sub-row"><td>Shots on each power play</td><td class="r mono">${(p.pp.shots_for || []).map(x => x == null ? "-" : x).join(", ") || "-"}</td><td class="r mono">${(p.pk.shots_against || []).join(", ") || "-"}</td></tr>` : ""}
+      <tr><td><b>Shorthanded goals</b></td><td class="r mono">${p.shgf}</td><td class="r mono">${p.shga}</td></tr>
+      <tr><td><b>Penalties</b></td><td class="r mono">${p.nan_pens.length}</td><td class="r mono">${p.opp_pens.length}</td></tr>
+      <tr class="sub-row"><td>Est. PIM</td><td class="r mono">${p.nan_pim}</td><td class="r mono">${p.opp_pim}</td></tr></tbody></table>`;
+    const cnt = {}; p.goals.forEach(j => cnt[j] = (cnt[j] || 0) + 1);
+    const penLine = (x, mine) => `${mine ? "#" + x.jersey + " " + esc(player(x.jersey).short) : "#" + x.jersey} ${esc(x.infraction === "Unspecified" ? "offsetting, type not written" : x.infraction)}${x.offset && x.infraction !== "Unspecified" ? " (offsetting)" : ""}${x.pim !== 2 ? " " + x.pim + " min" : ""}`;
+    h += `<div class="grid-2" style="margin-bottom:14px;"><div class="card"><div class="card-hdr"><span class="card-title" style="font-size:13px;">Goaltending</span></div><div class="card-body" style="padding:12px 14px;font-size:13px;">${p.goalies.map(q => `<div style="margin-bottom:6px;"><b>#${q.jersey} ${esc(player(q.jersey).name)}</b> <span class="muted">(${q.role}${q.decision && q.decision !== "ND" ? ", " + q.decision : ""})</span><br><span class="mono" style="font-size:12.5px;">${q.periods} per${q.ot_periods ? " + OT" : ""} &bull; ${q.sa} SA &bull; ${q.sv ?? "-"} SV &bull; ${q.ga ?? "-"} GA &bull; ${q.sv == null ? "-" : sv3(q.sv, q.sa)}</span></div>`).join("")}</div></div>
+      <div class="card"><div class="card-hdr"><span class="card-title" style="font-size:13px;">Nanaimo scorers</span></div><div class="card-body" style="padding:12px 14px;font-size:13px;">${Object.entries(cnt).sort((x, y) => y[1] - x[1] || x[0] - y[0]).map(([j, n]) => `#${j} ${esc(player(+j).short)}${n > 1 ? " <b>x" + n + "</b>" : ""}`).join(", ") || "None"}${s && s.decided === "SO" && s.gf > p.goals_actual ? '<div class="muted" style="margin-top:4px;">Plus the shootout winner (shooter not recorded).</div>' : ""}</div></div></div>
+      <div class="card" style="margin-bottom:14px;"><div class="card-hdr"><span class="card-title" style="font-size:13px;">Penalties</span></div><div class="card-body" style="padding:12px 14px;font-size:13px;"><div style="margin-bottom:6px;"><b>Nanaimo:</b> ${p.nan_pens.map(x => penLine(x, true)).join("; ") || "None"}</div><div><b>${esc(oppShort(g.opp))}:</b> ${p.opp_pens.map(x => penLine(x, false)).join("; ") || "None"}</div></div></div>`;
+  }
+  if (g.status === "Final") {
+    const prov = g.provenance || {}, sp = g.spordle;
+    h += `<details class="card" style="margin-bottom:0;"><summary style="padding:11px 14px;font-size:13px;font-weight:700;cursor:pointer;">Sources &amp; audit notes</summary><div class="card-body" style="padding:12px 14px;font-size:12.5px;border-top:1px solid var(--border);">
+      <div><b>Score:</b> ${esc(prov.score || "-")}${p ? ` &bull; <b>Sheet:</b> #${p.sheet_no}` : ""}</div>
+      ${sp && sp.gf != null ? `<div class="muted" style="margin-top:3px;">Spordle ${esc(sp.number)}: ${sp.gf}-${sp.ga}, penalties ${sp.nan_pens} to ${sp.opp_pens}${sp.comments ? ", " + esc(sp.comments) : ""}</div>` : ""}
+      ${p ? `<div class="muted" style="margin-top:3px;">Sheet headers as written: PP ${esc(p.pp.header)}, PK ${esc(p.pk.header)} (${esc(p.pk.header_reading)})</div>` : ""}
+      ${g.flags && g.flags.length ? `<ul class="flags">${g.flags.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div></details>`;
+  }
+  $("modal-body").innerHTML = h; $("modal").classList.add("open"); $("modal").querySelector(".modal-card").scrollTop = 0;
+}
+function openPlayer(j) {
+  const pl = player(j), pg = GAMES.filter(g => g.status === "Final" && g.paper);
+  $("modal-title").textContent = `#${pl.jersey} ${pl.name} (${pl.pos})`;
+  const dc = g => td(fmtDate(g.date), g.date.replace(/-/g, "") + g.time.replace(":", ""), "nowrap l");
+  let h;
+  if (pl.pos === "G") {
+    const rows = pg.filter(g => g.paper.goalies.some(q => q.jersey === j));
+    h = `<div class="tbl-wrap"><table class="dt num" data-tkey="glog"><thead><tr><th class="l">Date</th><th class="l">Opponent</th><th>Role</th><th>Dec</th><th>Per</th><th>SA</th><th>SV</th><th>GA</th><th>SV%</th><th>SA/45</th></tr></thead><tbody>${rows.map(g => { const q = g.paper.goalies.find(x => x.jersey === j), mn = q.periods * PM + (q.ot_periods || 0) * OTM; return `<tr class="click-row" data-game="${g.id}">${dc(g)}${td(`<b>${esc(oppShort(g.opp))}</b>`, undefined, "l")}<td>${q.role}</td><td>${q.decision || "-"}</td>${td(q.periods + (q.ot_periods ? "+OT" : ""), q.periods)}<td>${q.sa}</td><td>${q.sv ?? "-"}</td><td>${q.ga ?? "-"}</td>${td(`<b>${q.sv == null ? "-" : sv3(q.sv, q.sa)}</b>`, q.sv == null ? "" : q.sv / q.sa)}<td>${(q.sa / mn * 45).toFixed(1)}</td></tr>`; }).join("") || `<tr><td colspan="10" class="muted c">No charted appearances.</td></tr>`}</tbody></table></div>`;
+  } else {
+    h = `<div class="tbl-wrap"><table class="dt num" data-tkey="plog"><thead><tr><th class="l">Date</th><th class="l">Opponent</th><th>Res</th><th>G</th><th>PEN</th><th>PIM</th><th class="l">Infractions</th></tr></thead><tbody>${pg.map(g => { const p = g.paper, c = p.goals.filter(x => x === j).length, pn = p.nan_pens.filter(x => x.jersey === j); return `<tr class="click-row" data-game="${g.id}">${dc(g)}${td(`<b>${esc(oppShort(g.opp))}</b>`, undefined, "l")}${td(g.score.result, resVal(g))}${td(`<b>${c}</b>`, c, c ? "pos" : "")}<td>${pn.length}</td><td>${pn.reduce((x, y) => x + y.pim, 0)}</td>${td(pn.map(x => esc(x.infraction) + (x.offset ? " (offsetting)" : "")).join(", ") || "-", undefined, "l muted")}</tr>`; }).join("")}</tbody></table></div>`;
+  }
+  $("modal-body").innerHTML = h + `<div class="footnote" style="margin-top:10px;">Charted games only. Tap a row for the Gamecast, or a header to sort.</div>`;
+  applySorts($("modal-body")); $("modal").classList.add("open"); $("modal").querySelector(".modal-card").scrollTop = 0;
+}
+function closeModal() { $("modal").classList.remove("open"); $("modal-body").innerHTML = ""; }
+
+// ---------- render + events
+function renderAll() {
+  const d = filtered(), a = agg(d.played);
+  $("nav-record-pill").textContent = `${recStr(a)} (${a.gp} GP)`;
+  const meta = $("filter-meta");
+  meta.textContent = `${d.played.length} played (${d.paper.length} charted) • ${d.upcoming.length} upcoming • updated ${fmtDate(M.meta.as_of)}`;
+  meta.dataset.tip = DATA_SRC === "built-in" ? "Showing the copy of the data built into this page. On a web server it reads season_data.json from the same folder instead." : "Loaded from season_data.json in this folder.";
+  renderHome(d, a); renderStats(d, a); renderSchedule(d); renderRoster(d, a); renderFilm(d);
+  applySorts();
+}
+function fillStatic() {
+  $("brand-logo").innerHTML = logo("NAN", 42);
+  $("top-links").innerHTML = [["NMHA", TEAM.links.nmha], ["Spordle", TEAM.links.spordle], ["Unspordle", TEAM.links.unspordle]].map(([l, u]) => `<a class="top-link" href="${esc(u)}" target="_blank" rel="noopener">${l} &#8599;</a>`).join("");
+  const cur = $("sel-cat").value || "ALL";
+  $("sel-cat").innerHTML = `<option value="ALL">All schedule blocks</option>` + CATS.map(c => `<option value="${esc(c)}">${esc(M.category_labels[c] || c)}</option>`).join("");
+  $("sel-cat").value = CATS.includes(cur) ? cur : "ALL"; STATE.cat = $("sel-cat").value;
+  $("glossary").innerHTML = GLOSSARY.map(k => `<div><b>${k}:</b> ${esc(TIPS[k])}</div>`).join("");
+}
+function wire() {
+  if (!narrow()) $("gloss").open = true;
+  ["sel-scope", "sel-cat", "sel-site"].forEach(id => $(id).addEventListener("change", () => { STATE.scope = $("sel-scope").value; STATE.cat = $("sel-cat").value; STATE.site = $("sel-site").value; renderAll(); }));
+  document.querySelectorAll(".nav-tab").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".nav-tab").forEach(x => x.classList.toggle("active", x === b));
+    document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", p.id === b.dataset.tab));
+    window.scrollTo({ top: 0 });
+  }));
+  document.querySelectorAll(".sub-tab").forEach(b => b.addEventListener("click", () => {
+    STATE.sub = b.dataset.st; document.querySelectorAll(".sub-tab").forEach(x => x.classList.toggle("active", x === b));
+    const d = filtered(); renderStats(d, agg(d.played)); applySorts($("stats-body"));
+  }));
+  document.addEventListener("click", e => {
+    if (!M) return;
+    const th = e.target.closest("table[data-tkey] thead th"); if (th) { headerClick(th); return; }
+    if (e.target.closest("a")) return;
+    const fc = e.target.closest("[data-film]");
+    if (fc) { const g = GAMES.find(x => x.id === fc.dataset.film); if (g && g.video && !g.video.embed) window.open(g.video.url, "_blank", "noopener"); else openGame(fc.dataset.film); return; }
+    const gm = e.target.closest("[data-game]"); if (gm) { openGame(gm.dataset.game); return; }
+    const pl = e.target.closest("[data-player]"); if (pl) { openPlayer(+pl.dataset.player); return; }
+    if (e.target.id === "modal" || e.target.id === "modal-close") closeModal();
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+  let rz = null, lastW = window.innerWidth;
+  window.addEventListener("resize", () => { if (!M || window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rz); rz = setTimeout(renderAll, 150); });
+}
+function start() { document.body.classList.remove("locked"); fillStatic(); renderAll(); }
+
+// ---------- passphrase lock (used when the page ships without a built-in copy of the data)
+// season_data.json is then AES-256-GCM ciphertext. The key comes from the team passphrase through
+// PBKDF2-SHA256. Nothing readable is stored in the page or the repository.
+let LOCKED = null;
+const KEY_SLOT = "clippers_u11a_key";
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const normPass = s => String(s).replace(/\s+/g, "").toUpperCase();
+function savedKey() { try { const v = localStorage.getItem(KEY_SLOT); return v ? unb64(v) : null; } catch (e) { return null; } }
+function saveKey(raw) { try { localStorage.setItem(KEY_SLOT, btoa(String.fromCharCode(...raw))); } catch (e) { /* private mode: ask again next time */ } }
+function clearKey() { try { localStorage.removeItem(KEY_SLOT); } catch (e) { /* nothing stored */ } }
+async function deriveRaw(pass) {
+  const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(normPass(pass)), "PBKDF2", false, ["deriveBits"]);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: unb64(LOCKED.salt), iterations: LOCKED.iter }, km, 256));
+}
+async function openWith(raw) {
+  try {
+    const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(LOCKED.iv) }, key, unb64(LOCKED.ct));
+    setData(JSON.parse(new TextDecoder().decode(pt))); DATA_SRC = "season_data.json"; start(); return true;
+  } catch (e) { return false; }
+}
+function lockMsg(t, ok) { $("lock-msg").textContent = t; $("lock-msg").style.color = ok ? "var(--muted)" : "var(--red)"; }
+async function boot() {
+  wire();
+  if (EMBED) { setData(EMBED); start(); loadLive(); return; }
+  document.body.classList.add("locked"); $("lock-go").disabled = true; lockMsg("Loading team data...", true);
+  let d;
+  try { const r = await fetch("season_data.json?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw new Error(r.status); d = await r.json(); }
+  catch (e) { lockMsg(location.protocol === "file:" ? "Open this page from the website; it cannot load the team data from a file on your computer." : "The team data file could not be loaded. Try again in a minute."); return; }
+  if (d && d.master) { setData(d); DATA_SRC = "season_data.json"; start(); return; }
+  if (!d || !d.ct) { lockMsg("The team data file is not in a format this page understands."); return; }
+  if (!window.crypto || !crypto.subtle) { lockMsg("Open this page with https:// at the start of the address so it can unlock securely."); return; }
+  LOCKED = d;
+  const k = savedKey();
+  if (k && await openWith(k)) return;
+  if (k) clearKey();
+  $("lock-go").disabled = false; lockMsg("");
+  $("lock-form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const pass = $("lock-pass").value; if (!normPass(pass)) return;
+    $("lock-go").disabled = true; lockMsg("Checking...", true);
+    const raw = await deriveRaw(pass);
+    if (await openWith(raw)) { if ($("lock-keep").checked) saveKey(raw); $("lock-pass").value = ""; }
+    else { $("lock-go").disabled = false; lockMsg("That passphrase did not unlock the data. Check it and try again."); }
+  });
+  $("lock-pass").focus();
+}
+boot();
+</script>
+</body>
+</html>
